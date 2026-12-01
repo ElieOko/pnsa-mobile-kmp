@@ -44,6 +44,7 @@ import app.partners.pnsa.core.ui.theme.LocalTabActive
 import app.partners.pnsa.core.ui.theme.PnsaInk
 import app.partners.pnsa.core.ui.theme.PnsaTheme
 import app.partners.pnsa.features.auth.ui.LegalScreen
+import app.partners.pnsa.features.home.ui.AboutScreen
 import app.partners.pnsa.features.home.ui.FavoritesScreen
 import app.partners.pnsa.features.home.ui.HomeScreen
 import app.partners.pnsa.features.content.ui.ContentDetailScreen
@@ -226,7 +227,8 @@ private fun SignedInFlow(navigator: AppNavigator, tab: MainTab, onBack: () -> Un
         AppDestination.Learn -> ContentListScreen(navigator)
         is AppDestination.ContentDetail -> ContentDetailScreen(dest.id, onBack = onBack)
         AppDestination.Profile, AppDestination.ProfileEdit, AppDestination.More -> HomeScreen(navigator)
-        AppDestination.Help, AppDestination.PublicHelp -> HelpScreen(onBack = onBack)
+        AppDestination.Help, AppDestination.PublicHelp -> HelpScreen(onBack = onBack, navigator = navigator)
+        AppDestination.About -> AboutScreen(onBack = onBack)
         AppDestination.PublicLegal -> LegalScreen(onBack = onBack)
         AppDestination.Welcome,
         AppDestination.Login,

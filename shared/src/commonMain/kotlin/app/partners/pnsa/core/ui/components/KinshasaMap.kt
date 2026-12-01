@@ -20,6 +20,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,11 +42,15 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -63,7 +68,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.partners.pnsa.core.location.RouteTrack
 import app.partners.pnsa.core.ui.map.MapViewStyle
-import app.partners.pnsa.core.ui.theme.PnsaGreenDeep
 import app.partners.pnsa.core.ui.theme.PnsaInk
 import app.partners.pnsa.core.ui.theme.PnsaMuted
 import app.partners.pnsa.core.ui.theme.PnsaPink
@@ -73,7 +77,6 @@ import app.partners.pnsa.core.ui.theme.ReperePurple
 import app.partners.pnsa.core.ui.theme.PnsaPinkSoft
 import app.partners.pnsa.core.ui.theme.PnsaRed
 import app.partners.pnsa.core.ui.theme.bagdeColor
-import app.partners.pnsa.core.ui.theme.wsColor
 import app.partners.pnsa.features.structure.domain.models.HealthStructure
 import app.partners.pnsa.resources.Res
 import app.partners.pnsa.resources.map_marker_logo
@@ -139,11 +142,20 @@ object KinshasaMapMath {
         return project(lat, lon, width, height, defaultBounds)
     }
 
-    fun project(lat: Double, lon: Double, width: Float, height: Float, bounds: Bounds): Offset {
+    fun project(
+        lat: Double,
+        lon: Double,
+        width: Float,
+        height: Float,
+        bounds: Bounds,
+        clamp: Boolean = true,
+    ): Offset {
         val lonSpan = (bounds.maxLon - bounds.minLon).takeIf { it > 0.0 } ?: 1.0
         val latSpan = (bounds.maxLat - bounds.minLat).takeIf { it > 0.0 } ?: 1.0
-        val x = ((lon - bounds.minLon) / lonSpan).toFloat().coerceIn(0.04f, 0.96f) * width
-        val y = ((bounds.maxLat - lat) / latSpan).toFloat().coerceIn(0.06f, 0.94f) * height
+        val xRatio = ((lon - bounds.minLon) / lonSpan).toFloat()
+        val yRatio = ((bounds.maxLat - lat) / latSpan).toFloat()
+        val x = (if (clamp) xRatio.coerceIn(0.04f, 0.96f) else xRatio) * width
+        val y = (if (clamp) yRatio.coerceIn(0.06f, 0.94f) else yRatio) * height
         return Offset(x, y)
     }
 
@@ -172,7 +184,10 @@ fun KinshasaGpsMap(
     userLon: Double = 15.3136,
     route: RouteTrack? = null,
     mapStyle: MapViewStyle = MapViewStyle.Standard,
+    expanded: Boolean = false,
 ) {
+    var scale by remember { mutableStateOf(1f) }
+    var pan by remember { mutableStateOf(Offset.Zero) }
     val markers = remember(structures) { structures.filter { it.hasCoordinates } }
     val markerLogo = imageResource(Res.drawable.map_marker_logo)
     val projectionBounds = remember(markers, userLat, userLon, route) {
@@ -242,22 +257,43 @@ fun KinshasaGpsMap(
         else -> Color.White.copy(alpha = 0.90f)
     }
 
-    Box(
+    val frame = if (expanded) {
+        modifier.clipToBounds()
+    } else {
         modifier
             .clip(RoundedCornerShape(24.dp))
-            .shadow(4.dp, RoundedCornerShape(24.dp)),
-    ) {
+            .shadow(4.dp, RoundedCornerShape(24.dp))
+    }
+
+    Box(frame) {
         Canvas(
             Modifier
                 .fillMaxSize()
-                .pointerInput(markers, projectionBounds) {
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                    translationX = pan.x
+                    translationY = pan.y
+                }
+                .pointerInput(expanded) {
+                    if (!expanded) return@pointerInput
+                    detectTransformGestures { _, drag, zoom, _ ->
+                        scale = (scale * zoom).coerceIn(1f, 5f)
+                        pan += drag
+                    }
+                }
+                .pointerInput(markers, projectionBounds, scale, pan) {
                     detectTapGestures { tap ->
+                        val mapped = Offset(
+                            (tap.x - pan.x) / scale + (size.width * (1f - 1f / scale) / 2f),
+                            (tap.y - pan.y) / scale + (size.height * (1f - 1f / scale) / 2f),
+                        )
                         val hit = markers.minByOrNull { item ->
                             val p = KinshasaMapMath.project(item.latitude!!, item.longitude!!, size.width.toFloat(), size.height.toFloat(), projectionBounds)
-                            hypot((p.x - tap.x).toDouble(), (p.y - tap.y).toDouble())
+                            hypot((p.x - mapped.x).toDouble(), (p.y - mapped.y).toDouble())
                         } ?: return@detectTapGestures
                         val p = KinshasaMapMath.project(hit.latitude!!, hit.longitude!!, size.width.toFloat(), size.height.toFloat(), projectionBounds)
-                        if (hypot((p.x - tap.x).toDouble(), (p.y - tap.y).toDouble()) < 48.0) onSelect(hit)
+                        if (hypot((p.x - mapped.x).toDouble(), (p.y - mapped.y).toDouble()) < 48.0) onSelect(hit)
                     }
                 },
         ) {
@@ -311,11 +347,22 @@ fun KinshasaGpsMap(
                 drawCircle(bagdeColor.copy(alpha = 0.10f), 18f, p)
             }
 
-            route?.points?.zipWithNext { start, end ->
-                val from = KinshasaMapMath.project(start.latitude, start.longitude, w, h, projectionBounds)
-                val to = KinshasaMapMath.project(end.latitude, end.longitude, w, h, projectionBounds)
-                drawLine(PnsaGreenDeep, from, to, strokeWidth = 10f, cap = StrokeCap.Round)
-                drawLine(bagdeColor, from, to, strokeWidth = 6f, cap = StrokeCap.Round)
+            val routePoints = route?.points.orEmpty()
+            if (routePoints.size >= 3) {
+                val routePath = Path()
+                routePoints.forEachIndexed { index, point ->
+                    val p = KinshasaMapMath.project(
+                        point.latitude,
+                        point.longitude,
+                        w,
+                        h,
+                        projectionBounds,
+                        clamp = false,
+                    )
+                    if (index == 0) routePath.moveTo(p.x, p.y) else routePath.lineTo(p.x, p.y)
+                }
+                drawPath(routePath, Color.White.copy(alpha = 0.9f), style = Stroke(width = 14f, cap = StrokeCap.Round))
+                drawPath(routePath, ReperePurple, style = Stroke(width = 8f, cap = StrokeCap.Round))
             }
 
             val user = KinshasaMapMath.project(userLat, userLon, w, h, projectionBounds)

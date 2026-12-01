@@ -33,11 +33,14 @@ import com.google.android.gms.maps.MapView
 import com.google.android.gms.maps.MapsInitializer
 import com.google.android.gms.maps.model.BitmapDescriptor
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
+import com.google.android.gms.maps.model.JointType
 import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.LatLngBounds
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
 import com.google.android.gms.maps.model.Polyline
 import com.google.android.gms.maps.model.PolylineOptions
+import com.google.android.gms.maps.model.RoundCap
 import app.partners.pnsa.shared.R
 
 private object SavedMapCamera {
@@ -54,6 +57,8 @@ private class GoogleMapState {
     var lastUser: LatLngPoint? = null
     var lastFollow = false
     var lastMapStyle: MapViewStyle? = null
+    var lastExpanded: Boolean? = null
+    var lastFittedRouteSize: Int = -1
     val markers = mutableListOf<Marker>()
     var track: Polyline? = null
     var markerIcon: BitmapDescriptor? = null
@@ -72,6 +77,7 @@ actual fun PlatformStructureMap(
     followUser: Boolean,
     onFollowInterrupted: () -> Unit,
     mapStyle: MapViewStyle,
+    expanded: Boolean,
 ) {
     val points = remember(structures) { structures.filter { it.hasCoordinates } }
     val state = remember { GoogleMapState() }
@@ -145,13 +151,13 @@ actual fun PlatformStructureMap(
                         onSelect(structure)
                         true
                     }
-                    bindGoogleMap(state, googleMap, points, selectedId, userLocation, route, followUser, mapStyle)
+                    bindGoogleMap(state, googleMap, points, selectedId, userLocation, route, followUser, mapStyle, expanded)
                 }
             }
         },
         update = {
             state.map?.let { googleMap ->
-                bindGoogleMap(state, googleMap, points, selectedId, userLocation, route, followUser, mapStyle)
+                bindGoogleMap(state, googleMap, points, selectedId, userLocation, route, followUser, mapStyle, expanded)
             }
         },
     )
@@ -173,8 +179,8 @@ private fun configureMap(map: GoogleMap) {
         isIndoorLevelPickerEnabled = false
         isMapToolbarEnabled = false
     }
-    map.setMinZoomPreference(11f)
-    map.setMaxZoomPreference(18f)
+    map.setMinZoomPreference(6f)
+    map.setMaxZoomPreference(19f)
     val savedLat = SavedMapCamera.latitude
     val savedLon = SavedMapCamera.longitude
     val savedZoom = SavedMapCamera.zoom
@@ -194,8 +200,19 @@ private fun bindGoogleMap(
     route: RouteTrack?,
     followUser: Boolean,
     mapStyle: MapViewStyle,
+    expanded: Boolean,
 ) {
     runCatching { map.isMyLocationEnabled = userLocation != null }
+
+    if (state.lastExpanded != expanded) {
+        state.lastExpanded = expanded
+        map.uiSettings.isZoomControlsEnabled = expanded
+        map.uiSettings.isTiltGesturesEnabled = expanded
+        map.uiSettings.isZoomGesturesEnabled = true
+        map.uiSettings.isScrollGesturesEnabled = true
+        map.uiSettings.isRotateGesturesEnabled = true
+        map.setMinZoomPreference(if (expanded) 5f else 6f)
+    }
 
     if (state.lastMapStyle != mapStyle) {
         state.lastMapStyle = mapStyle
@@ -233,15 +250,25 @@ private fun bindGoogleMap(
     if (routePoints.size != state.lastRouteSize) {
         state.lastRouteSize = routePoints.size
         state.track?.remove()
-        if (routePoints.size >= 2) {
+        if (routePoints.size >= 3) {
             state.track = map.addPolyline(
                 PolylineOptions()
                     .addAll(routePoints.map { LatLng(it.latitude, it.longitude) })
-                    .color(0xFF1AB221.toInt())
-                    .width(10f)
-                    .geodesic(false),
+                    .color(0xFF104080.toInt())
+                    .width(if (expanded) 14f else 11f)
+                    .geodesic(false)
+                    .jointType(JointType.ROUND)
+                    .startCap(RoundCap())
+                    .endCap(RoundCap()),
             )
         }
+        if (routePoints.size >= 3 && (!followUser || expanded)) {
+            fitRoute(map, routePoints, userLocation)
+            state.lastFittedRouteSize = routePoints.size
+        }
+    } else if (expanded && routePoints.size >= 3 && state.lastFittedRouteSize != routePoints.size) {
+        fitRoute(map, routePoints, userLocation)
+        state.lastFittedRouteSize = routePoints.size
     }
 
     if (followUser && userLocation != null) {
@@ -267,6 +294,19 @@ private fun bindGoogleMap(
     state.lastSelectedId = selectedId
     state.lastUser = userLocation
     state.lastFollow = followUser
+}
+
+private fun fitRoute(
+    map: GoogleMap,
+    routePoints: List<LatLngPoint>,
+    userLocation: LatLngPoint?,
+) {
+    runCatching {
+        val builder = LatLngBounds.builder()
+        routePoints.forEach { builder.include(LatLng(it.latitude, it.longitude)) }
+        userLocation?.let { builder.include(LatLng(it.latitude, it.longitude)) }
+        map.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 140))
+    }
 }
 
 private fun markerIconFor(state: GoogleMapState, selected: Boolean): BitmapDescriptor =

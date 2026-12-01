@@ -35,6 +35,7 @@ sealed class AppDestination {
     data object Profile : AppDestination()
     data object ProfileEdit : AppDestination()
     data object Help : AppDestination()
+    data object About : AppDestination()
     data object More : AppDestination()
     data object Messages : AppDestination()
     data class StructureChat(val structureId: Long) : AppDestination()
@@ -237,6 +238,7 @@ class AppNavigator(
         is AppDestination.OrientationDetail,
         is AppDestination.OrientationCreate,
         AppDestination.Help,
+        AppDestination.About,
         AppDestination.More,
         AppDestination.PublicHelp,
         AppDestination.PublicLegal,
@@ -252,6 +254,7 @@ fun titleFor(destination: AppDestination): String = when (destination) {
     AppDestination.Login -> "Connexion"
     AppDestination.Register -> "Inscription"
     AppDestination.PublicHelp, AppDestination.Help -> "Aide"
+    AppDestination.About -> "À propos"
     AppDestination.PublicLegal -> "Confidentialité"
     AppDestination.Home -> "Repère Jeunes"
     AppDestination.Favorites -> "Favoris"
@@ -286,6 +289,7 @@ private fun encodeDestination(destination: AppDestination): String? = when (dest
     AppDestination.Profile -> "Profile"
     AppDestination.ProfileEdit -> "ProfileEdit"
     AppDestination.Help -> "Help"
+    AppDestination.About -> "About"
     AppDestination.PublicHelp -> "PublicHelp"
     AppDestination.PublicLegal -> "PublicLegal"
     AppDestination.More -> "More"
@@ -313,6 +317,7 @@ private fun decodeDestination(token: String): AppDestination? {
         "Profile" -> AppDestination.Profile
         "ProfileEdit" -> AppDestination.ProfileEdit
         "Help" -> AppDestination.Help
+        "About" -> AppDestination.About
         "PublicHelp" -> AppDestination.PublicHelp
         "PublicLegal" -> AppDestination.PublicLegal
         "More" -> AppDestination.More

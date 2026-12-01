@@ -18,6 +18,7 @@ actual fun PlatformStructureMap(
     followUser: Boolean,
     onFollowInterrupted: () -> Unit,
     mapStyle: MapViewStyle,
+    expanded: Boolean,
 ) {
     KinshasaGpsMap(
         structures = structures,
@@ -28,6 +29,7 @@ actual fun PlatformStructureMap(
         userLon = userLocation?.longitude ?: 15.3136,
         route = route,
         mapStyle = mapStyle,
+        expanded = expanded,
     )
 }
 

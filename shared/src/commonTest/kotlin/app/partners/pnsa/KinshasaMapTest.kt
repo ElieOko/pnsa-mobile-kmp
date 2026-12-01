@@ -36,4 +36,15 @@ class KinshasaMapTest {
         assertTrue(KinshasaMapMath.formatCoord(-4.3276, 15.3136).contains("S"))
         assertEquals("Coordonnées indisponibles", KinshasaMapMath.formatCoord(null, null))
     }
+
+    @Test
+    fun unclampedRouteProjectionKeepsGeometry() {
+        val bounds = KinshasaMapMath.boundsFor(emptyList(), -4.3276, 15.3136, null)
+        val start = KinshasaMapMath.project(-4.3276, 15.3136, 1000f, 800f, bounds, clamp = false)
+        val end = KinshasaMapMath.project(-4.4000, 15.4000, 1000f, 800f, bounds, clamp = false)
+        val clampedEnd = KinshasaMapMath.project(-4.4000, 15.4000, 1000f, 800f, bounds, clamp = true)
+        assertTrue(end.x != start.x || end.y != start.y)
+        assertTrue(clampedEnd.x in 0f..1000f)
+        assertTrue(clampedEnd.y in 0f..800f)
+    }
 }

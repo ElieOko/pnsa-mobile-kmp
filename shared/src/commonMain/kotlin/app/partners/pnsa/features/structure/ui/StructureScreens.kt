@@ -93,18 +93,17 @@ import app.partners.pnsa.core.ui.map.MapViewStyle
 import app.partners.pnsa.core.ui.map.PlatformStructureMap
 import app.partners.pnsa.core.ui.navigation.AppDestination
 import app.partners.pnsa.core.ui.navigation.AppNavigator
+import app.partners.pnsa.core.ui.navigation.SystemBackHandler
 import app.partners.pnsa.core.ui.theme.PnsaInk
 import app.partners.pnsa.core.ui.theme.PnsaMuted
 import app.partners.pnsa.core.ui.theme.RepereBleu
 import app.partners.pnsa.core.ui.theme.RepereCoral
 import app.partners.pnsa.core.ui.theme.RepereInk
 import app.partners.pnsa.core.ui.theme.RepereLavender
-import app.partners.pnsa.core.ui.theme.RepereMint
 import app.partners.pnsa.core.ui.theme.RepereMuted
 import app.partners.pnsa.core.ui.theme.ReperePink
 import app.partners.pnsa.core.ui.theme.ReperePurple
 import app.partners.pnsa.core.ui.theme.RepereRose
-import app.partners.pnsa.core.ui.theme.RepereTeal
 import app.partners.pnsa.core.ui.theme.bagdeColor
 import app.partners.pnsa.core.ui.theme.wsColor
 import app.partners.pnsa.features.home.data.espaceJeunes
@@ -403,7 +402,19 @@ fun StructureListScreen(navigator: AppNavigator) {
                             exit = fadeOut() + slideOutVertically { it },
                         ) {
                             Column {
-                                StatusBanner("En route · ${navigation.route?.summary.orEmpty()}")
+                                Surface(
+                                    shape = RoundedCornerShape(16.dp),
+                                    color = RepereLavender,
+                                    shadowElevation = 3.dp,
+                                ) {
+                                    Text(
+                                        "En route · ${navigation.route?.summary.orEmpty()}",
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                        color = RepereInk,
+                                        fontWeight = FontWeight.SemiBold,
+                                        fontSize = 13.sp,
+                                    )
+                                }
                                 Spacer(Modifier.height(6.dp))
                             }
                         }
@@ -532,9 +543,10 @@ fun StructureDetailScreen(id: Long, navigator: AppNavigator, onBack: () -> Unit)
                 val favorite = graph.favorites.contains(structure.id)
                 var routeRequested by remember(structure.id) { mutableStateOf(false) }
                 val pastilles = structure.pastilles()
+                Box(Modifier.padding(padding).fillMaxSize()) {
                 Column(
                     Modifier
-                        .padding(padding)
+                        .fillMaxSize()
                         .verticalScroll(rememberScrollState()),
                 ) {
                     Row(
@@ -684,24 +696,7 @@ fun StructureDetailScreen(id: Long, navigator: AppNavigator, onBack: () -> Unit)
                                 Text("Appeler", color = ReperePurple, fontWeight = FontWeight.Bold)
                             }
                         }
-                        if (routeRequested && structure.hasCoordinates) {
-                            val navigation = rememberMapNavigation(structure)
-                            Spacer(Modifier.height(12.dp))
-                            if (navigation.route != null) {
-                                StatusBanner("Itinéraire : ${navigation.route.summary}")
-                                Spacer(Modifier.height(8.dp))
-                            }
-                            PlatformStructureMap(
-                                structures = listOf(structure),
-                                selectedId = structure.id,
-                                onSelect = {},
-                                modifier = Modifier.fillMaxWidth().height(220.dp),
-                                userLocation = navigation.user,
-                                route = navigation.route,
-                                followUser = true,
-                                mapStyle = detailMapStyle,
-                            )
-                        } else if (!structure.hasCoordinates) {
+                        if (!structure.hasCoordinates) {
                             Spacer(Modifier.height(8.dp))
                             StatusBanner("Coordonnées GPS non renseignées. La fiche reste consultable.")
                         }
@@ -714,6 +709,15 @@ fun StructureDetailScreen(id: Long, navigator: AppNavigator, onBack: () -> Unit)
                         }
                         Spacer(Modifier.height(24.dp))
                     }
+                }
+                if (routeRequested && structure.hasCoordinates) {
+                    ItineraryMapOverlay(
+                        structure = structure,
+                        mapStyle = detailMapStyle,
+                        onMapStyleChange = { detailMapStyle = it },
+                        onClose = { routeRequested = false },
+                    )
+                }
                 }
             }
         }
@@ -874,6 +878,134 @@ fun OrientationCreateScreen(structureId: Long, navigator: AppNavigator, onBack: 
                         }
                         .onFailure { error = (it as? ApiException)?.userMessage() ?: it.message }
                     loading = false
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ItineraryMapOverlay(
+    structure: HealthStructure,
+    mapStyle: MapViewStyle,
+    onMapStyleChange: (MapViewStyle) -> Unit,
+    onClose: () -> Unit,
+) {
+    val navigation = rememberMapNavigation(structure)
+    var followUser by remember { mutableStateOf(false) }
+    SystemBackHandler(enabled = true, onBack = onClose)
+
+    Box(Modifier.fillMaxSize().background(Color.White)) {
+        PlatformStructureMap(
+            structures = listOf(structure),
+            selectedId = structure.id,
+            onSelect = {},
+            modifier = Modifier.fillMaxSize(),
+            userLocation = navigation.user,
+            route = navigation.route,
+            followUser = followUser && navigation.granted,
+            onFollowInterrupted = { followUser = false },
+            mapStyle = mapStyle,
+            expanded = true,
+        )
+
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Surface(
+                modifier = Modifier.size(40.dp).quietClick(onClick = onClose),
+                shape = CircleShape,
+                color = Color.White,
+                shadowElevation = 5.dp,
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Fermer l’itinéraire", tint = RepereInk)
+                }
+            }
+            Surface(
+                modifier = Modifier.weight(1f),
+                shape = RoundedCornerShape(18.dp),
+                color = Color.White.copy(alpha = 0.96f),
+                shadowElevation = 5.dp,
+            ) {
+                Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                    Text(
+                        structure.displayName,
+                        color = RepereInk,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        navigation.route?.summary ?: if (navigation.granted) "Calcul de l’itinéraire…" else "Active la localisation pour l’itinéraire",
+                        color = RepereMuted,
+                        fontSize = 12.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+
+        Column(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(top = 64.dp, end = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            val isStandard = mapStyle == MapViewStyle.Standard
+            Box(
+                modifier = Modifier
+                    .size(38.dp)
+                    .clip(CircleShape)
+                    .background(if (isStandard) RepereCoral else Color.White.copy(alpha = 0.92f))
+                    .quietClick { onMapStyleChange(MapViewStyle.Standard) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Map,
+                    contentDescription = "Vue Standard",
+                    tint = if (isStandard) Color.White else RepereCoral,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            val isSatellite = mapStyle == MapViewStyle.Satellite
+            Box(
+                modifier = Modifier
+                    .size(38.dp)
+                    .clip(CircleShape)
+                    .background(if (isSatellite) RepereCoral else Color.White.copy(alpha = 0.92f))
+                    .quietClick { onMapStyleChange(MapViewStyle.Satellite) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Public,
+                    contentDescription = "Vue Satellite",
+                    tint = if (isSatellite) Color.White else RepereCoral,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            Surface(
+                modifier = Modifier.size(38.dp).quietClick { followUser = true },
+                shape = CircleShape,
+                color = if (followUser) RepereCoral else Color.White,
+                shadowElevation = 5.dp,
+                border = BorderStroke(1.dp, RepereCoral),
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        Icons.Default.MyLocation,
+                        contentDescription = "Suivre ma position",
+                        tint = if (followUser) Color.White else RepereCoral,
+                        modifier = Modifier.size(18.dp),
+                    )
                 }
             }
         }
