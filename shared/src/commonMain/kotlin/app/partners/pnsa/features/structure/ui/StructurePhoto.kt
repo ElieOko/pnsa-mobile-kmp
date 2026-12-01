@@ -212,11 +212,11 @@ fun StructureCover(
         Image(
             bitmap = display,
             contentDescription = contentDescription,
-            contentScale = ContentScale.Crop,
-            modifier = open,
+            contentScale = ContentScale.FillBounds,
+            modifier = open.fillMaxSize(),
         )
     } else {
-        PhotoLoading(open)
+        PhotoLoading(open.fillMaxSize())
     }
     if (expanded) {
         StructurePhotoViewer(display, contentDescription, onClose = { expanded = false })
@@ -275,8 +275,9 @@ private fun StructurePhotoViewer(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(560.dp)
-                .padding(12.dp)
+                .fillMaxSize()
+//                .height(560.dp)
+//                .padding(12.dp)
                 .clip(RoundedCornerShape(24.dp))
                 .background(Color(0xFF16122C))
                 .quietClick(onClick = onClose),
@@ -287,7 +288,7 @@ private fun StructurePhotoViewer(
                     bitmap = bitmap,
                     contentDescription = contentDescription,
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize().padding(8.dp),
+                    modifier = Modifier.fillMaxSize(),
                 )
             } else {
                 PhotoLoading(
