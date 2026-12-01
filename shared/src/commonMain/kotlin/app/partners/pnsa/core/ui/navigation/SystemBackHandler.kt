@@ -9,3 +9,9 @@ expect fun SystemBackHandler(
 )
 
 expect fun exitApplication()
+
+@Composable
+expect fun ObserveAppLifecycle(
+    onBackground: () -> Unit,
+    onFinishing: () -> Unit,
+)

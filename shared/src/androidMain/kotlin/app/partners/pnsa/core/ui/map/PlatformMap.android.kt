@@ -11,6 +11,7 @@ import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.os.Bundle
 import android.view.MotionEvent
+import android.view.View
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -25,6 +26,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.partners.pnsa.core.location.LatLngPoint
 import app.partners.pnsa.core.location.RouteTrack
 import app.partners.pnsa.core.location.haversineMeters
+import app.partners.pnsa.core.ui.theme.LocalKeepAliveVisible
 import app.partners.pnsa.core.ui.theme.LocalTabActive
 import app.partners.pnsa.features.structure.domain.models.HealthStructure
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -43,12 +45,6 @@ import com.google.android.gms.maps.model.PolylineOptions
 import com.google.android.gms.maps.model.RoundCap
 import app.partners.pnsa.shared.R
 
-private object SavedMapCamera {
-    var latitude: Double? = null
-    var longitude: Double? = null
-    var zoom: Float? = null
-}
-
 private class GoogleMapState {
     var map: GoogleMap? = null
     var lastIds: List<Long?> = emptyList()
@@ -59,6 +55,7 @@ private class GoogleMapState {
     var lastMapStyle: MapViewStyle? = null
     var lastExpanded: Boolean? = null
     var lastFittedRouteSize: Int = -1
+    var lastTabActive: Boolean? = null
     val markers = mutableListOf<Marker>()
     var track: Polyline? = null
     var markerIcon: BitmapDescriptor? = null
@@ -83,12 +80,15 @@ actual fun PlatformStructureMap(
     val state = remember { GoogleMapState() }
     val lifecycleOwner = LocalLifecycleOwner.current
     val tabActive = LocalTabActive.current
+    val paneVisible = LocalKeepAliveVisible.current
+    val mapShown = tabActive && paneVisible
     var mapView by remember { mutableStateOf<MapView?>(null) }
 
-    DisposableEffect(lifecycleOwner, mapView, tabActive) {
+    DisposableEffect(lifecycleOwner, mapView, mapShown) {
         val view = mapView ?: return@DisposableEffect onDispose { }
+        view.visibility = if (mapShown) View.VISIBLE else View.GONE
         runCatching {
-            if (tabActive) {
+            if (mapShown) {
                 view.onStart()
                 view.onResume()
             } else {
@@ -96,7 +96,7 @@ actual fun PlatformStructureMap(
             }
         }
         val observer = LifecycleEventObserver { _, event ->
-            if (!tabActive) return@LifecycleEventObserver
+            if (!mapShown) return@LifecycleEventObserver
             runCatching {
                 when (event) {
                     Lifecycle.Event.ON_START -> view.onStart()
@@ -118,6 +118,7 @@ actual fun PlatformStructureMap(
             MapsInitializer.initialize(context)
             MapView(context).apply {
                 onCreate(Bundle())
+                visibility = if (mapShown) View.VISIBLE else View.GONE
                 mapView = this
                 setOnTouchListener { touched, event ->
                     touched.parent?.requestDisallowInterceptTouchEvent(true)
@@ -127,7 +128,6 @@ actual fun PlatformStructureMap(
                     false
                 }
                 getMapAsync { googleMap ->
-                    state.map = googleMap
                     if (state.markerIcon == null) {
                         state.markerIcon = runCatching { createMarkerIcon(context, selected = false) }.getOrNull()
                     }
@@ -135,12 +135,6 @@ actual fun PlatformStructureMap(
                         state.selectedMarkerIcon = runCatching { createMarkerIcon(context, selected = true) }.getOrNull()
                     }
                     configureMap(googleMap)
-                    googleMap.setOnCameraIdleListener {
-                        val camera = googleMap.cameraPosition
-                        SavedMapCamera.latitude = camera.target.latitude
-                        SavedMapCamera.longitude = camera.target.longitude
-                        SavedMapCamera.zoom = camera.zoom
-                    }
                     googleMap.setOnCameraMoveStartedListener { reason ->
                         if (reason == GoogleMap.OnCameraMoveStartedListener.REASON_GESTURE) {
                             onFollowInterrupted()
@@ -151,13 +145,14 @@ actual fun PlatformStructureMap(
                         onSelect(structure)
                         true
                     }
-                    bindGoogleMap(state, googleMap, points, selectedId, userLocation, route, followUser, mapStyle, expanded)
+                    bindGoogleMap(state, googleMap, points, selectedId, userLocation, route, followUser, mapStyle, expanded, tabActive)
                 }
             }
         },
-        update = {
+        update = { view ->
+            view.visibility = if (mapShown) View.VISIBLE else View.GONE
             state.map?.let { googleMap ->
-                bindGoogleMap(state, googleMap, points, selectedId, userLocation, route, followUser, mapStyle, expanded)
+                bindGoogleMap(state, googleMap, points, selectedId, userLocation, route, followUser, mapStyle, expanded, tabActive)
             }
         },
     )
@@ -174,21 +169,14 @@ private fun configureMap(map: GoogleMap) {
         isScrollGesturesEnabled = true
         isRotateGesturesEnabled = true
         isTiltGesturesEnabled = false
-        isCompassEnabled = true
+        isCompassEnabled = false
         isMyLocationButtonEnabled = false
         isIndoorLevelPickerEnabled = false
         isMapToolbarEnabled = false
     }
     map.setMinZoomPreference(6f)
     map.setMaxZoomPreference(19f)
-    val savedLat = SavedMapCamera.latitude
-    val savedLon = SavedMapCamera.longitude
-    val savedZoom = SavedMapCamera.zoom
-    if (savedLat != null && savedLon != null && savedZoom != null) {
-        map.moveCamera(CameraUpdateFactory.newLatLngZoom(LatLng(savedLat, savedLon), savedZoom))
-    } else {
-        map.moveCamera(CameraUpdateFactory.newLatLngZoom(LatLng(-4.3276, 15.3136), 15.8f))
-    }
+    map.moveCamera(CameraUpdateFactory.newLatLngZoom(LatLng(-4.3276, 15.3136), 12.5f))
 }
 
 private fun bindGoogleMap(
@@ -201,12 +189,35 @@ private fun bindGoogleMap(
     followUser: Boolean,
     mapStyle: MapViewStyle,
     expanded: Boolean,
+    tabActive: Boolean,
 ) {
+    if (state.map !== map) {
+        state.map = map
+        state.lastIds = emptyList()
+        state.lastRouteSize = -1
+        state.lastFittedRouteSize = -1
+        state.markers.clear()
+        state.track = null
+    }
     runCatching { map.isMyLocationEnabled = userLocation != null }
+
+    if (state.lastTabActive == true && !tabActive && !expanded) {
+        state.track?.remove()
+        state.track = null
+        state.lastRouteSize = -1
+        state.lastFittedRouteSize = -1
+        state.lastFollow = false
+        state.lastUser = null
+        map.moveCamera(CameraUpdateFactory.newLatLngZoom(LatLng(-4.3276, 15.3136), 12.5f))
+        runCatching { map.isMyLocationEnabled = false }
+    }
+    state.lastTabActive = tabActive
 
     if (state.lastExpanded != expanded) {
         state.lastExpanded = expanded
-        map.uiSettings.isZoomControlsEnabled = expanded
+        map.uiSettings.isZoomControlsEnabled = false
+        map.uiSettings.isCompassEnabled = false
+        map.uiSettings.isMapToolbarEnabled = false
         map.uiSettings.isTiltGesturesEnabled = expanded
         map.uiSettings.isZoomGesturesEnabled = true
         map.uiSettings.isScrollGesturesEnabled = true
@@ -228,6 +239,9 @@ private fun bindGoogleMap(
         state.lastIds = ids
         state.markers.forEach { it.remove() }
         state.markers.clear()
+        state.track?.remove()
+        state.track = null
+        state.lastRouteSize = -1
         structures.forEach { structure ->
             val marker = map.addMarker(
                 MarkerOptions()

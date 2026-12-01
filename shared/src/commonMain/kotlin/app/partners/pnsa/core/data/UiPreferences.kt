@@ -47,6 +47,17 @@ class UiPreferences(
         get() = store.get(NAV_STACKS)
         set(value) { store.put(NAV_STACKS, value) }
 
+    var sessionRestorable: Boolean
+        get() = store.get(SESSION_RESTORABLE) == "1"
+        set(value) { store.put(SESSION_RESTORABLE, if (value) "1" else "0") }
+
+    fun clearNavigationSession() {
+        navTab = "Home"
+        navStacksJson = null
+        mapSelectedId = null
+        sessionRestorable = false
+    }
+
     var chatThreadsJson: String?
         get() = store.get(CHAT_THREADS)
         set(value) { store.put(CHAT_THREADS, value) }
@@ -94,6 +105,7 @@ class UiPreferences(
         private const val MAP_ONLY_MODE = "pref_map_only_mode"
         private const val NAV_TAB = "pref_nav_tab"
         private const val NAV_STACKS = "pref_nav_stacks"
+        private const val SESSION_RESTORABLE = "pref_session_restorable"
         private const val CHAT_THREADS = "pref_chat_threads"
         private const val CHAT_DRAFTS = "pref_chat_drafts"
         private const val CHAT_SEARCH_QUERY = "pref_chat_search_query"

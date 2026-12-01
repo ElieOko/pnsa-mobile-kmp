@@ -10,7 +10,10 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,6 +22,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -75,6 +79,7 @@ import app.partners.pnsa.core.location.LatLngPoint
 import app.partners.pnsa.core.location.RouteTrack
 import app.partners.pnsa.core.location.locationUpdates
 import app.partners.pnsa.core.location.rememberLocationGranted
+import app.partners.pnsa.core.location.requestLocationPrompt
 import app.partners.pnsa.core.location.shouldRefreshRoute
 import app.partners.pnsa.core.network.ApiException
 import app.partners.pnsa.core.ui.components.EmptyState
@@ -94,6 +99,7 @@ import app.partners.pnsa.core.ui.map.PlatformStructureMap
 import app.partners.pnsa.core.ui.navigation.AppDestination
 import app.partners.pnsa.core.ui.navigation.AppNavigator
 import app.partners.pnsa.core.ui.navigation.SystemBackHandler
+import app.partners.pnsa.core.ui.theme.LocalTabActive
 import app.partners.pnsa.core.ui.theme.PnsaInk
 import app.partners.pnsa.core.ui.theme.PnsaMuted
 import app.partners.pnsa.core.ui.theme.RepereBleu
@@ -101,7 +107,6 @@ import app.partners.pnsa.core.ui.theme.RepereCoral
 import app.partners.pnsa.core.ui.theme.RepereInk
 import app.partners.pnsa.core.ui.theme.RepereLavender
 import app.partners.pnsa.core.ui.theme.RepereMuted
-import app.partners.pnsa.core.ui.theme.ReperePink
 import app.partners.pnsa.core.ui.theme.ReperePurple
 import app.partners.pnsa.core.ui.theme.RepereRose
 import app.partners.pnsa.core.ui.theme.bagdeColor
@@ -234,8 +239,14 @@ fun StructureListScreen(navigator: AppNavigator) {
     }
 
     val selected = filtered.firstOrNull { it.id == selectedId } ?: items.firstOrNull { it.id == selectedId }
-    val navigation = rememberMapNavigation(selected)
-    var followUser by remember { mutableStateOf(true) }
+    val navigation = rememberMapNavigation(selected, trackRoute = false)
+    var followUser by remember { mutableStateOf(false) }
+    val tabActive = LocalTabActive.current
+    LaunchedEffect(tabActive, showMap) {
+        if (!tabActive || !showMap) {
+            followUser = false
+        }
+    }
 
     PnsaScaffold { padding ->
         Box(Modifier.padding(padding).fillMaxSize()) {
@@ -250,8 +261,8 @@ fun StructureListScreen(navigator: AppNavigator) {
                             graph.prefs.mapSelectedId = marker.id
                         },
                         modifier = Modifier.fillMaxSize(),
-                        userLocation = navigation.user,
-                        route = navigation.route,
+                        userLocation = if (followUser) navigation.user else null,
+                        route = null,
                         followUser = followUser && navigation.granted,
                         onFollowInterrupted = { followUser = false },
                         mapStyle = mapStyle,
@@ -296,11 +307,10 @@ fun StructureListScreen(navigator: AppNavigator) {
                         }
                     }
 
-                    // Vertical icon-only controls at top-right (NO card wrapper): Standard, Satellite, and Map-only toggle
                     Column(
                         modifier = Modifier
                             .align(Alignment.TopEnd)
-                            .padding(top = 210.dp, end = 12.dp),
+                            .padding(top = if (mapOnlyMode) 12.dp else 210.dp, end = 12.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
@@ -363,16 +373,10 @@ fun StructureListScreen(navigator: AppNavigator) {
                                 modifier = Modifier.size(20.dp),
                             )
                         }
-                    }
-
-                    // MyLocation floating button (pink icon)
-                    if (!mapOnlyMode) {
                         Surface(
-                            modifier = Modifier
-                                .align(Alignment.CenterEnd)
-                                .padding(end = 12.dp)
-                                .size(42.dp)
-                                .quietClick(onClick = { followUser = true }),
+                            modifier = Modifier.size(38.dp).quietClick {
+                                if (navigation.granted) followUser = true else requestLocationPrompt()
+                            },
                             shape = CircleShape,
                             color = if (followUser) RepereCoral else Color.White,
                             shadowElevation = 5.dp,
@@ -383,7 +387,7 @@ fun StructureListScreen(navigator: AppNavigator) {
                                     Icons.Default.MyLocation,
                                     contentDescription = "Suivre ma position",
                                     tint = if (followUser) Color.White else RepereCoral,
-                                    modifier = Modifier.size(20.dp),
+                                    modifier = Modifier.size(18.dp),
                                 )
                             }
                         }
@@ -396,28 +400,6 @@ fun StructureListScreen(navigator: AppNavigator) {
                             .fillMaxWidth()
                             .padding(horizontal = 12.dp, vertical = 10.dp),
                     ) {
-                        AnimatedVisibility(
-                            visible = !mapOnlyMode && navigation.route != null,
-                            enter = fadeIn() + slideInVertically { it },
-                            exit = fadeOut() + slideOutVertically { it },
-                        ) {
-                            Column {
-                                Surface(
-                                    shape = RoundedCornerShape(16.dp),
-                                    color = RepereLavender,
-                                    shadowElevation = 3.dp,
-                                ) {
-                                    Text(
-                                        "En route · ${navigation.route?.summary.orEmpty()}",
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                                        color = RepereInk,
-                                        fontWeight = FontWeight.SemiBold,
-                                        fontSize = 13.sp,
-                                    )
-                                }
-                                Spacer(Modifier.height(6.dp))
-                            }
-                        }
                         AnimatedVisibility(
                             visible = !mapOnlyMode && selected != null,
                             enter = fadeIn(tween(260)) + slideInVertically(tween(260)) { it / 2 },
@@ -508,6 +490,7 @@ fun StructureListScreen(navigator: AppNavigator) {
 }
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 fun StructureDetailScreen(id: Long, navigator: AppNavigator, onBack: () -> Unit) {
     val graph = LocalAppGraph.current
     var item by remember { mutableStateOf<HealthStructure?>(null) }
@@ -583,13 +566,15 @@ fun StructureDetailScreen(id: Long, navigator: AppNavigator, onBack: () -> Unit)
                                 structure.id?.let { graph.favorites.toggle(it) }
                             },
                             shape = CircleShape,
-                            color = if (favorite) ReperePink else RepereLavender,
+                            color = RepereLavender,
+                            tonalElevation = 0.dp,
+                            shadowElevation = 0.dp,
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     if (favorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
                                     contentDescription = if (favorite) "Retirer des favoris" else "Ajouter aux favoris",
-                                    tint = if (favorite) ReperePurple else RepereInk,
+                                    tint = if (favorite) RepereCoral else RepereInk,
                                 )
                             }
                         }
@@ -619,22 +604,36 @@ fun StructureDetailScreen(id: Long, navigator: AppNavigator, onBack: () -> Unit)
                         )
                         if (pastilles.isNotEmpty()) {
                             Spacer(Modifier.height(12.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                                pastilles.take(3).forEach { label ->
-                                    val tint = when (label) {
-                                        "Contraception" -> RepereBleu
-                                        "IST et VIH", "IST et VIH/SIDA" -> RepereRose
-                                        "Aide après une violence" -> RepereBleu
-                                        else -> Color.Black
-                                    }
-                                    Surface(shape = RoundedCornerShape(20.dp), color = tint) {
-                                        Text(
-                                            label,
-                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                            color = Color.White,
-                                            fontWeight = FontWeight.Bold,
-                                            fontSize = 12.sp,
-                                        )
+                            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                                val chipMaxWidth = (maxWidth - 8.dp) / 2
+                                FlowRow(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                    maxItemsInEachRow = 2,
+                                ) {
+                                    pastilles.forEach { label ->
+                                        val tint = when (label) {
+                                            "Contraception" -> RepereBleu
+                                            "IST et VIH", "IST et VIH/SIDA" -> RepereRose
+                                            "Aide après une violence" -> RepereBleu
+                                            else -> ReperePurple
+                                        }
+                                        Surface(
+                                            modifier = Modifier.widthIn(max = chipMaxWidth),
+                                            shape = RoundedCornerShape(20.dp),
+                                            color = tint,
+                                        ) {
+                                            Text(
+                                                label,
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                                color = Color.White,
+                                                fontWeight = FontWeight.Bold,
+                                                fontSize = 12.sp,
+                                                maxLines = 2,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -891,8 +890,9 @@ private fun ItineraryMapOverlay(
     onMapStyleChange: (MapViewStyle) -> Unit,
     onClose: () -> Unit,
 ) {
-    val navigation = rememberMapNavigation(structure)
+    val navigation = rememberMapNavigation(structure, trackRoute = true)
     var followUser by remember { mutableStateOf(false) }
+    val uriHandler = LocalUriHandler.current
     SystemBackHandler(enabled = true, onBack = onClose)
 
     Box(Modifier.fillMaxSize().background(Color.White)) {
@@ -993,7 +993,9 @@ private fun ItineraryMapOverlay(
                 )
             }
             Surface(
-                modifier = Modifier.size(38.dp).quietClick { followUser = true },
+                modifier = Modifier.size(38.dp).quietClick {
+                    if (navigation.granted) followUser = true else requestLocationPrompt()
+                },
                 shape = CircleShape,
                 color = if (followUser) RepereCoral else Color.White,
                 shadowElevation = 5.dp,
@@ -1004,6 +1006,27 @@ private fun ItineraryMapOverlay(
                         Icons.Default.MyLocation,
                         contentDescription = "Suivre ma position",
                         tint = if (followUser) Color.White else RepereCoral,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
+            Surface(
+                modifier = Modifier.size(38.dp).quietClick {
+                    val phone = structure.phone.orEmpty().filter { it.isDigit() || it == '+' }
+                    if (phone.isNotBlank()) {
+                        runCatching { uriHandler.openUri("tel:$phone") }
+                    }
+                },
+                shape = CircleShape,
+                color = if (structure.phone.isNullOrBlank()) Color.White else RepereCoral,
+                shadowElevation = 5.dp,
+                border = BorderStroke(1.dp, RepereCoral),
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        Icons.Default.Call,
+                        contentDescription = "Appeler",
+                        tint = if (structure.phone.isNullOrBlank()) RepereCoral else Color.White,
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -1019,7 +1042,7 @@ private data class MapNavigationState(
 )
 
 @Composable
-private fun rememberMapNavigation(destination: HealthStructure?): MapNavigationState {
+private fun rememberMapNavigation(destination: HealthStructure?, trackRoute: Boolean = true): MapNavigationState {
     val graph = LocalAppGraph.current
     val granted = rememberLocationGranted()
     var user by remember { mutableStateOf<LatLngPoint?>(null) }
@@ -1036,11 +1059,11 @@ private fun rememberMapNavigation(destination: HealthStructure?): MapNavigationS
         locationUpdates().collect { user = it }
     }
 
-    LaunchedEffect(granted, user, destination?.id) {
+    LaunchedEffect(granted, user, destination?.id, trackRoute) {
         val origin = user
         val dest = destination
-        if (!granted || origin == null || dest == null || !dest.hasCoordinates) {
-            if (dest?.id != lastDestId) route = null
+        if (!trackRoute || !granted || origin == null || dest == null || !dest.hasCoordinates) {
+            if (!trackRoute || dest?.id != lastDestId) route = null
             return@LaunchedEffect
         }
         val destPoint = LatLngPoint(dest.latitude!!, dest.longitude!!)

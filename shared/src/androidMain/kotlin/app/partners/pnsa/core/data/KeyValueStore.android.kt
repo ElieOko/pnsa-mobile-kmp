@@ -19,7 +19,7 @@ actual fun createKeyValueStore(): KeyValueStore {
         override fun put(key: String, value: String?) {
             prefs.edit().apply {
                 if (value == null) remove(key) else putString(key, value)
-            }.apply()
+            }.commit()
         }
     }
 }
