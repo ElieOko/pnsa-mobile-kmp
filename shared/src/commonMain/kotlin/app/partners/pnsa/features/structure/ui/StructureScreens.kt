@@ -28,14 +28,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.Circle
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.MyLocation
+import androidx.compose.material.icons.filled.OnlinePrediction
 import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.PointOfSale
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Visibility
@@ -91,12 +95,15 @@ import app.partners.pnsa.core.ui.navigation.AppDestination
 import app.partners.pnsa.core.ui.navigation.AppNavigator
 import app.partners.pnsa.core.ui.theme.PnsaInk
 import app.partners.pnsa.core.ui.theme.PnsaMuted
+import app.partners.pnsa.core.ui.theme.RepereBleu
+import app.partners.pnsa.core.ui.theme.RepereCoral
 import app.partners.pnsa.core.ui.theme.RepereInk
 import app.partners.pnsa.core.ui.theme.RepereLavender
 import app.partners.pnsa.core.ui.theme.RepereMint
 import app.partners.pnsa.core.ui.theme.RepereMuted
 import app.partners.pnsa.core.ui.theme.ReperePink
 import app.partners.pnsa.core.ui.theme.ReperePurple
+import app.partners.pnsa.core.ui.theme.RepereRose
 import app.partners.pnsa.core.ui.theme.RepereTeal
 import app.partners.pnsa.core.ui.theme.bagdeColor
 import app.partners.pnsa.core.ui.theme.wsColor
@@ -303,7 +310,7 @@ fun StructureListScreen(navigator: AppNavigator) {
                             modifier = Modifier
                                 .size(38.dp)
                                 .clip(CircleShape)
-                                .background(if (isStandard) ReperePurple else Color.White.copy(alpha = 0.92f))
+                                .background(if (isStandard) RepereCoral else Color.White.copy(alpha = 0.92f))
                                 .quietClick {
                                     mapStyle = MapViewStyle.Standard
                                     graph.prefs.mapStyle = MapViewStyle.Standard.name
@@ -313,7 +320,7 @@ fun StructureListScreen(navigator: AppNavigator) {
                             Icon(
                                 imageVector = Icons.Default.Map,
                                 contentDescription = "Vue Standard",
-                                tint = if (isStandard) Color.White else ReperePurple,
+                                tint = if (isStandard) Color.White else RepereCoral,
                                 modifier = Modifier.size(20.dp),
                             )
                         }
@@ -323,7 +330,7 @@ fun StructureListScreen(navigator: AppNavigator) {
                             modifier = Modifier
                                 .size(38.dp)
                                 .clip(CircleShape)
-                                .background(if (isSatellite) ReperePurple else Color.White.copy(alpha = 0.92f))
+                                .background(if (isSatellite) RepereCoral else Color.White.copy(alpha = 0.92f))
                                 .quietClick {
                                     mapStyle = MapViewStyle.Satellite
                                     graph.prefs.mapStyle = MapViewStyle.Satellite.name
@@ -333,7 +340,7 @@ fun StructureListScreen(navigator: AppNavigator) {
                             Icon(
                                 imageVector = Icons.Default.Public,
                                 contentDescription = "Vue Satellite",
-                                tint = if (isSatellite) Color.White else ReperePurple,
+                                tint = if (isSatellite) Color.White else RepereCoral,
                                 modifier = Modifier.size(20.dp),
                             )
                         }
@@ -343,7 +350,7 @@ fun StructureListScreen(navigator: AppNavigator) {
                             modifier = Modifier
                                 .size(38.dp)
                                 .clip(CircleShape)
-                                .background(if (mapOnlyMode) ReperePurple else Color.White.copy(alpha = 0.92f))
+                                .background(if (mapOnlyMode) RepereCoral else Color.White.copy(alpha = 0.92f))
                                 .quietClick {
                                     mapOnlyMode = !mapOnlyMode
                                     graph.prefs.mapOnlyMode = mapOnlyMode
@@ -353,7 +360,7 @@ fun StructureListScreen(navigator: AppNavigator) {
                             Icon(
                                 imageVector = if (mapOnlyMode) Icons.Default.Visibility else Icons.Default.VisibilityOff,
                                 contentDescription = if (mapOnlyMode) "Afficher les cartes" else "Voir uniquement la carte",
-                                tint = if (mapOnlyMode) Color.White else ReperePurple,
+                                tint = if (mapOnlyMode) Color.White else RepereCoral,
                                 modifier = Modifier.size(20.dp),
                             )
                         }
@@ -368,15 +375,15 @@ fun StructureListScreen(navigator: AppNavigator) {
                                 .size(42.dp)
                                 .quietClick(onClick = { followUser = true }),
                             shape = CircleShape,
-                            color = if (followUser) ReperePurple else Color.White,
+                            color = if (followUser) RepereCoral else Color.White,
                             shadowElevation = 5.dp,
-                            border = BorderStroke(1.dp, ReperePurple),
+                            border = BorderStroke(1.dp, RepereCoral),
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     Icons.Default.MyLocation,
                                     contentDescription = "Suivre ma position",
-                                    tint = if (followUser) Color.White else ReperePurple,
+                                    tint = if (followUser) Color.White else RepereCoral,
                                     modifier = Modifier.size(20.dp),
                                 )
                             }
@@ -603,17 +610,17 @@ fun StructureDetailScreen(id: Long, navigator: AppNavigator, onBack: () -> Unit)
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                                 pastilles.take(3).forEach { label ->
                                     val tint = when (label) {
-                                        "Contraception" -> RepereMint
-                                        "IST et VIH", "IST et VIH/SIDA" -> ReperePink
-                                        "Aide après une violence" -> RepereLavender
-                                        else -> RepereLavender
+                                        "Contraception" -> RepereBleu
+                                        "IST et VIH", "IST et VIH/SIDA" -> RepereRose
+                                        "Aide après une violence" -> RepereBleu
+                                        else -> Color.Black
                                     }
                                     Surface(shape = RoundedCornerShape(20.dp), color = tint) {
                                         Text(
                                             label,
                                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                            color = RepereInk,
-                                            fontWeight = FontWeight.SemiBold,
+                                            color = Color.White,
+                                            fontWeight = FontWeight.Bold,
                                             fontSize = 12.sp,
                                         )
                                     }
@@ -632,7 +639,7 @@ fun StructureDetailScreen(id: Long, navigator: AppNavigator, onBack: () -> Unit)
                         if (structure.espaceJeunes()) {
                             Spacer(Modifier.height(12.dp))
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Default.Favorite, contentDescription = null, tint = RepereTeal, modifier = Modifier.size(20.dp))
+//                                Icon(Icons.Default., contentDescription = null, tint = RepereTeal, modifier = Modifier.size(20.dp))
                                 Spacer(Modifier.width(8.dp))
                                 Column {
                                     Text("Espace jeunes disponible", fontWeight = FontWeight.Bold, color = RepereInk)
@@ -655,7 +662,7 @@ fun StructureDetailScreen(id: Long, navigator: AppNavigator, onBack: () -> Unit)
                                 enabled = structure.hasCoordinates,
                                 modifier = Modifier.weight(1f).height(48.dp),
                                 shape = RoundedCornerShape(24.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = ReperePurple, contentColor = Color.White),
+                                colors = ButtonDefaults.buttonColors(containerColor = RepereCoral, contentColor = Color.White),
                             ) {
                                 Icon(Icons.Default.Navigation, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))

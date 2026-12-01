@@ -96,7 +96,7 @@ fun HomeScreen(navigator: AppNavigator) {
             }
             item {
                 Text(
-                    "Bienvenue sur Repère Jeunes !",
+                    "Bienvenue sur Repères Jeunes !",
                     color = RepereInk,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 24.sp,
@@ -199,7 +199,7 @@ fun RepereWordmark() {
             modifier = Modifier.size(40.dp).clip(RoundedCornerShape(10.dp)),
         )
         Spacer(Modifier.width(8.dp))
-        Text("Repère", color = ReperePurple, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
+        Text("Repères", color = ReperePurple, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
         Spacer(Modifier.width(6.dp))
         Text("Jeunes", color = RepereCoral, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
     }
@@ -212,7 +212,7 @@ private fun ZoneSearchField(value: String, onValueChange: (String) -> Unit) {
         color = RepereLavender,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Row(
+        /*Row(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -232,7 +232,7 @@ private fun ZoneSearchField(value: String, onValueChange: (String) -> Unit) {
                 )
             }
             Icon(Icons.Default.Search, contentDescription = null, tint = RepereMuted, modifier = Modifier.size(18.dp))
-        }
+        }*/
     }
 }
 

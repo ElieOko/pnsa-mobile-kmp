@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.partners.pnsa.core.ui.components.quietClick
+import app.partners.pnsa.core.ui.theme.RepereCoral
 import app.partners.pnsa.core.ui.theme.RepereInk
 import app.partners.pnsa.core.ui.theme.RepereLavender
 import app.partners.pnsa.core.ui.theme.RepereMuted
@@ -58,7 +59,7 @@ private fun ToggleSegment(label: String, selected: Boolean, onClick: () -> Unit)
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(18.dp))
-            .background(if (selected) ReperePurple else Color.Transparent)
+            .background(if (selected) RepereCoral else Color.Transparent)
             .quietClick(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 7.dp),
         contentAlignment = Alignment.Center,
@@ -85,7 +86,7 @@ fun RepereFilterRow(selected: String, onSelect: (String) -> Unit) {
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(20.dp))
-                    .background(if (active) ReperePurple else Color.White)
+                    .background(if (active) RepereCoral else Color.White)
                     .quietClick { onSelect(filtre.label) }
                     .padding(horizontal = 14.dp, vertical = 8.dp),
             ) {
@@ -170,7 +171,7 @@ fun StructureVisualCard(structure: HealthStructure, onOpen: () -> Unit) {
                     )
                     if (structure.espaceJeunes()) {
                         Spacer(Modifier.height(4.dp))
-                        Text("Espace jeunes", color = RepereTeal, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                        Text("Espace jeunes", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     }
                 }
             }
@@ -197,7 +198,7 @@ fun StructureVisualCard(structure: HealthStructure, onOpen: () -> Unit) {
                 onClick = onOpen,
                 modifier = Modifier.fillMaxWidth().height(40.dp),
                 shape = RoundedCornerShape(20.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = ReperePurple, contentColor = Color.White),
+                colors = ButtonDefaults.buttonColors(containerColor = RepereCoral, contentColor = Color.White),
             ) {
                 Text("Voir la fiche", fontWeight = FontWeight.Bold)
             }
@@ -254,14 +255,14 @@ fun MapPlacePreview(structure: HealthStructure, onOpen: () -> Unit) {
                     maxLines = 1,
                 )
                 if (structure.espaceJeunes()) {
-                    Text("Espace jeunes", color = RepereTeal, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                    Text("Espace jeunes", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                 }
             }
             Spacer(Modifier.width(8.dp))
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(16.dp))
-                    .background(ReperePurple)
+                    .background(RepereCoral)
                     .padding(horizontal = 12.dp, vertical = 8.dp),
             ) {
                 Text("Voir la fiche", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
