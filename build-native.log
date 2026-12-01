@@ -1,0 +1,911 @@
+Initialized native services in: /Users/elieoko/.gradle/native
+Initialized jansi services in: /Users/elieoko/.gradle/native
+The client will now receive all logging from the daemon (pid: 18828). The daemon log file: /Users/elieoko/.gradle/daemon/9.5.1/daemon-18828.out.log
+Starting 2nd build in daemon [uptime: 7 mins 42.236 secs, performance: 99%, GC rate: 0.00/s, heap usage: 0% of 4 GiB]
+Using 10 worker leases.
+Operational build model parameters: {cachingModelBuilding=false, configurationCache=true, configurationCacheDisabledReason=null, configurationCacheParallelLoad=true, configurationCacheParallelStore=false, configureOnDemand=false, invalidateCoupledProjects=false, isolatedProjects=false, modelAsProjectDependency=false, modelBuilding=false, parallelModelBuilding=false, parallelProjectConfiguration=false, parallelProjectExecution=false, resilientModelBuilding=false}
+Invalidating in-memory cache of /Users/elieoko/AndroidStudioProjects/pnsa/.gradle/9.5.1/fileHashes/fileHashes.bin
+Invalidating in-memory cache of /Users/elieoko/AndroidStudioProjects/pnsa/.gradle/9.5.1/fileHashes/resourceHashesCache.bin
+Invalidating in-memory cache of /Users/elieoko/AndroidStudioProjects/pnsa/.gradle/buildOutputCleanup/outputFiles.bin
+Encryption key source: default Gradle keystore (pkcs12)
+Invalidating in-memory cache of /Users/elieoko/.gradle/caches/journal-1/file-access.bin
+Now considering [/Users/elieoko/AndroidStudioProjects/pnsa] as hierarchies to watch
+Calculating task graph as configuration cache cannot be reused because init script '../../../../private/var/folders/d2/6m99g88s2hxfmmfpwtz3x8mc0000gn/T/ijMapper1.gradle' and 3 more have been removed.
+Now considering [/Users/elieoko/AndroidStudioProjects/pnsa] as hierarchies to watch
+Watching the file system is configured to be enabled if available
+File system watching is active
+Starting Build
+Settings evaluated using settings file '/Users/elieoko/AndroidStudioProjects/pnsa/settings.gradle.kts'.
+Using local directory build cache for the root build (location = /Users/elieoko/.gradle/caches/build-cache-1, remove unused entries = after 7 days).
+Projects loaded. Root project using build file '/Users/elieoko/AndroidStudioProjects/pnsa/build.gradle.kts'.
+Included projects: [root project 'Pnsa', project ':androidApp', project ':desktopApp', project ':shared']
+
+> Configure project :
+Evaluating root project 'Pnsa' using build file '/Users/elieoko/AndroidStudioProjects/pnsa/build.gradle.kts'.
+Resolved plugin [id: 'com.android.application', version: '9.1.1', apply: false]
+Resolved plugin [id: 'com.android.kotlin.multiplatform.library', version: '9.1.1', apply: false]
+Resolved plugin [id: 'org.jetbrains.compose', version: '1.12.1', apply: false]
+Resolved plugin [id: 'org.jetbrains.kotlin.plugin.compose', version: '2.4.20', apply: false]
+Resolved plugin [id: 'org.jetbrains.kotlin.multiplatform', version: '2.4.20', apply: false]
+Resolved plugin [id: 'org.jetbrains.kotlin.plugin.serialization', version: '2.4.20', apply: false]
+Resolved plugin [id: 'org.jetbrains.kotlin.jvm', version: '2.4.20', apply: false]
+
+> Configure project :androidApp
+Evaluating project ':androidApp' using build file '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/build.gradle.kts'.
+Resolved plugin [id: 'com.android.application', version: '9.1.1']
+Resolved plugin [id: 'org.jetbrains.kotlin.plugin.compose', version: '2.4.20']
+Build 11667c92-858f-457a-b4f9-ae8a7282e755 is started
+Using default execution profile
+Detected Android Gradle Plugin compose compiler configuration
+Detected Android Gradle Plugin compose compiler configuration
+Detected Android Gradle Plugin compose compiler configuration
+Detected Android Gradle Plugin compose compiler configuration
+
+> Configure project :desktopApp
+Evaluating project ':desktopApp' using build file '/Users/elieoko/AndroidStudioProjects/pnsa/desktopApp/build.gradle.kts'.
+Resolved plugin [id: 'org.jetbrains.kotlin.multiplatform', version: '2.4.20']
+Resolved plugin [id: 'org.jetbrains.compose', version: '1.12.1']
+Resolved plugin [id: 'org.jetbrains.kotlin.plugin.compose', version: '2.4.20']
+Using Kotlin Gradle Plugin gradle813 variant
+Configure multi-module compose resources
+Configure compose resources generation
+Configure Res object generation for commonMain
+Configure resource accessors generation for commonMain
+Configure resource accessors generation for commonTest
+Configure expect resource collectors generation for commonMain
+Configure resource accessors generation for jvmMain
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+Configure resource accessors generation for jvmTest
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Configure actual resource collectors generation for jvmMain
+Configure main resources for 'jvm' target
+Configure test resources for 'jvm' target
+Check that new 'org.jetbrains.kotlin.plugin.compose' was applied
+Configure resource accessors generation for jvmDev
+kotlin scripting plugin: created the scripting discovery configuration: devKotlinScriptDef
+Configure dev resources for 'jvm' target
+
+> Configure project :shared
+Evaluating project ':shared' using build file '/Users/elieoko/AndroidStudioProjects/pnsa/shared/build.gradle.kts'.
+Resolved plugin [id: 'org.jetbrains.kotlin.multiplatform', version: '2.4.20']
+Resolved plugin [id: 'com.android.kotlin.multiplatform.library', version: '9.1.1']
+Resolved plugin [id: 'org.jetbrains.compose', version: '1.12.1']
+Resolved plugin [id: 'org.jetbrains.kotlin.plugin.compose', version: '2.4.20']
+Resolved plugin [id: 'org.jetbrains.kotlin.plugin.serialization', version: '2.4.20']
+Using Kotlin Gradle Plugin gradle813 variant
+Created androidJvm target
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+Created compile task: compileAndroidMain
+Using default execution profile
+Configure multi-module compose resources
+Configure compose resources generation
+Configure resource accessors generation for androidMain
+Configure Res object generation for commonMain
+Configure resource accessors generation for commonMain
+Configure resource accessors generation for commonTest
+Configure expect resource collectors generation for commonMain
+Configure actual resource collectors generation for androidMain
+Configure compose resources with KotlinMultiplatformAndroidComponentsExtension
+Configure resource accessors generation for iosArm64Main
+Configure resource accessors generation for iosArm64Test
+Configure actual resource collectors generation for iosArm64Main
+Configure main resources for 'iosArm64' target
+Configure KMP component publication for 'iosArm64'
+Collect resolved main resources for 'iosArm64'
+Configure test resources for 'iosArm64' target
+Configure resource accessors generation for iosSimulatorArm64Main
+Configure resource accessors generation for iosSimulatorArm64Test
+Configure actual resource collectors generation for iosSimulatorArm64Main
+Configure main resources for 'iosSimulatorArm64' target
+Configure KMP component publication for 'iosSimulatorArm64'
+Collect resolved main resources for 'iosSimulatorArm64'
+Configure test resources for 'iosSimulatorArm64' target
+Configure resource accessors generation for androidHostTest
+kotlin scripting plugin: created the scripting discovery configuration: hostTestKotlinScriptDef
+Created compile task: compileAndroidHostTest
+Configure resource accessors generation for androidDeviceTest
+kotlin scripting plugin: created the scripting discovery configuration: deviceTestKotlinScriptDef
+Created compile task: compileAndroidDeviceTest
+Configure resource accessors generation for jvmMain
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+Configure resource accessors generation for jvmTest
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+Configure actual resource collectors generation for jvmMain
+Configure main resources for 'jvm' target
+Configure test resources for 'jvm' target
+Configure resource accessors generation for iosMain
+compileSdkVersion=android-37.0
+Configure androidMain resources for 'android' target
+Configure androidDeviceTest resources for 'android' target
+Check that new 'org.jetbrains.kotlin.plugin.compose' was applied
+Configure resource accessors generation for jvmDev
+kotlin scripting plugin: created the scripting discovery configuration: devKotlinScriptDef
+Configure dev resources for 'jvm' target
+Configure resource accessors generation for nativeMain
+Configure resource accessors generation for appleMain
+Configure resource accessors generation for nativeTest
+Configure resource accessors generation for appleTest
+Configure resource accessors generation for iosTest
+All projects evaluated.
+Task path ':androidApp:bundleRelease' matched project ':androidApp'
+Task name matched 'bundleRelease'
+Selected primary task 'bundleRelease' from project :androidApp
+compileSdkVersion=android-37.0
+compileSdkVersion=android-37.0
+compileSdkVersion=android-37.0
+compileSdkVersion=android-37.0
+compileSdkVersion=android-37.0
+compileSdkVersion=android-37.0
+compileSdkVersion=android-37.0
+compileSdkVersion=android-37.0
+Tasks to be executed: [task ':androidApp:preBuild', task ':androidApp:preReleaseBuild', task ':androidApp:extractReleaseVersionControlInfo', task ':androidApp:generateReleaseAssets', task ':shared:convertXmlValueResourcesForAndroidMain', task ':shared:copyNonXmlValueResourcesForAndroidMain', task ':shared:prepareComposeResourcesTaskForAndroidMain', task ':shared:convertXmlValueResourcesForCommonMain', task ':shared:copyNonXmlValueResourcesForCommonMain', task ':shared:prepareComposeResourcesTaskForCommonMain', task ':shared:copyAndroidMainComposeResourcesToAndroidAssets', task ':shared:generateAndroidMainAssets', task ':shared:androidPreBuild', task ':shared:preAndroidMainBuild', task ':shared:mergeAndroidMainAssets', task ':androidApp:mergeReleaseAssets', task ':shared:kmpPartiallyResolvedDependenciesChecker', task ':shared:checkKotlinGradlePluginConfigurationErrors', task ':shared:generateResourceAccessorsForAndroidMain', task ':shared:generateResourceAccessorsForCommonMain', task ':shared:generateActualResourceCollectorsForAndroidMain', task ':shared:generateAndroidMainEmptyResourceFiles', task ':shared:packageAndroidMainResources', task ':shared:parseAndroidMainLocalResources', task ':shared:generateAndroidMainRFile', task ':shared:generateComposeResClass', task ':shared:generateExpectResourceCollectorsForCommonMain', task ':shared:compileAndroidMain', task ':shared:bundleAndroidMainClassesToRuntimeJar', task ':shared:processAndroidMainJavaRes', task ':shared:createFullJarAndroidMain', task ':androidApp:checkReleaseDuplicateClasses', task ':androidApp:generateReleaseResources', task ':androidApp:packageReleaseResources', task ':androidApp:processReleaseNavigationResources', task ':androidApp:parseReleaseLocalResources', task ':androidApp:generateReleaseRFile', task ':shared:bundleAndroidMainClassesToCompileJar', task ':androidApp:compileReleaseKotlin', task ':androidApp:javaPreCompileRelease', task ':androidApp:compileReleaseJavaWithJavac', task ':shared:prepareAndroidMainArtProfile', task ':androidApp:mergeReleaseArtProfile', task ':shared:writeAndroidMainAarMetadata', task ':androidApp:checkReleaseAarMetadata', task ':androidApp:mapReleaseSourceSetPaths', task ':androidApp:compileReleaseNavigationResources', task ':androidApp:mergeReleaseResources', task ':androidApp:createReleaseCompatibleScreenManifests', task ':androidApp:extractDeepLinksRelease', task ':shared:processAndroidMainManifest', task ':androidApp:processReleaseMainManifest', task ':androidApp:processReleaseManifest', task ':androidApp:processReleaseManifestForPackage', task ':shared:mapAndroidMainSourceSetPaths', task ':shared:compileAndroidMainLibraryResources', task ':androidApp:processReleaseResources', task ':androidApp:expandReleaseArtProfileWildcards', task ':androidApp:extractProguardFiles', task ':androidApp:mergeReleaseGeneratedProguardFiles', task ':androidApp:processReleaseJavaRes', task ':androidApp:mergeReleaseJavaResource', task ':androidApp:mergeReleaseStartupProfile', task ':androidApp:minifyReleaseWithR8', task ':androidApp:mergeReleaseJniLibFolders', task ':shared:mergeAndroidMainJniLibFolders', task ':shared:mergeAndroidMainNativeLibs', task ':shared:copyAndroidMainJniLibsProjectOnly', task ':androidApp:mergeReleaseNativeLibs', task ':androidApp:stripReleaseDebugSymbols', task ':androidApp:writeReleaseAppMetadata', task ':androidApp:buildReleasePreBundle', task ':androidApp:produceReleaseComposeMapping', task ':androidApp:reportReleaseComposeMappingErrors', task ':androidApp:mergeReleaseComposeMapping', task ':androidApp:compileReleaseArtProfile', task ':androidApp:collectReleaseDependencies', task ':androidApp:configureReleaseDependencies', task ':androidApp:extractReleaseNativeDebugMetadata', task ':shared:prepareLintJarForPublish', task ':androidApp:generateReleaseLintVitalReportModel', task ':shared:checkAndroidMainAarMetadata', task ':shared:extractAndroidMainAnnotations', task ':shared:mergeAndroidMainJavaResource', task ':shared:syncAndroidMainLibJars', task ':shared:bundleAndroidMainLocalLintAar', task ':androidApp:lintVitalAnalyzeRelease', task ':androidApp:lintVitalReportRelease', task ':androidApp:lintVitalRelease', task ':androidApp:parseReleaseIntegrityConfig', task ':androidApp:packageReleaseBundle', task ':androidApp:signReleaseBundle', task ':androidApp:produceReleaseBundleIdeListingFile', task ':androidApp:createReleaseBundleListingFileRedirect', task ':androidApp:bundleRelease']
+Tasks that were excluded: []
+Adding -Xuse-inline-scopes-numbers Kotlin compiler flag for task :androidApp:compileDebugKotlin
+compileSdkVersion=android-37.0
+compileSdkVersion=android-37.0
+compileSdkVersion=android-37.0
+compileSdkVersion=android-37.0
+Using local directory build cache for the root build (location = /Users/elieoko/.gradle/caches/build-cache-1, remove unused entries = after 7 days).
+Ignoring listeners of task graph ready event, as this build (:) has already executed work.
+Resolve mutations for :androidApp:preBuild (Thread[#107,Execution worker,5,main]) started.
+Resolve mutations for :androidApp:generateReleaseAssets (Thread[#108,Execution worker Thread 2,5,main]) started.
+Resolve mutations for :shared:convertXmlValueResourcesForAndroidMain (Thread[#110,Execution worker Thread 4,5,main]) started.
+Resolve mutations for :shared:convertXmlValueResourcesForCommonMain (Thread[#114,Execution worker Thread 8,5,main]) started.
+Resolve mutations for :shared:generateAndroidMainAssets (Thread[#106,included builds,5,main]) started.
+Resolve mutations for :shared:copyNonXmlValueResourcesForCommonMain (Thread[#115,Execution worker Thread 9,5,main]) started.
+Resolve mutations for :shared:generateComposeResClass (Thread[#109,Execution worker Thread 3,5,main]) started.
+Resolve mutations for :shared:copyNonXmlValueResourcesForAndroidMain (Thread[#113,Execution worker Thread 7,5,main]) started.
+:androidApp:preBuild (Thread[#107,Execution worker,5,main]) started.
+:shared:generateAndroidMainAssets (Thread[#106,included builds,5,main]) started.
+Resolve mutations for :shared:kmpPartiallyResolvedDependenciesChecker (Thread[#111,Execution worker Thread 5,5,main]) started.
+Resolve mutations for :shared:androidPreBuild (Thread[#112,Execution worker Thread 6,5,main]) started.
+:androidApp:generateReleaseAssets (Thread[#108,Execution worker Thread 2,5,main]) started.
+:shared:kmpPartiallyResolvedDependenciesChecker (Thread[#111,Execution worker Thread 5,5,main]) started.
+:shared:androidPreBuild (Thread[#112,Execution worker Thread 6,5,main]) started.
+Invalidating in-memory cache of /Users/elieoko/AndroidStudioProjects/pnsa/.gradle/9.5.1/executionHistory/executionHistory.bin
+
+> Task :androidApp:preBuild UP-TO-DATE
+Skipping task ':androidApp:preBuild' as it has no actions.
+
+> Task :shared:androidPreBuild UP-TO-DATE
+Skipping task ':shared:androidPreBuild' as it has no actions.
+
+> Task :shared:generateAndroidMainAssets UP-TO-DATE
+Skipping task ':shared:generateAndroidMainAssets' as it has no actions.
+
+> Task :androidApp:generateReleaseAssets UP-TO-DATE
+Skipping task ':androidApp:generateReleaseAssets' as it has no actions.
+Resolve mutations for :androidApp:preReleaseBuild (Thread[#107,Execution worker,5,main]) started.
+Resolve mutations for :shared:preAndroidMainBuild (Thread[#112,Execution worker Thread 6,5,main]) started.
+Resolve mutations for :shared:generateExpectResourceCollectorsForCommonMain (Thread[#108,Execution worker Thread 2,5,main]) started.
+work action Unknown value (Thread[#106,included builds,5,main]) started.
+:androidApp:preReleaseBuild (Thread[#107,Execution worker,5,main]) started.
+work action Unknown value (Thread[#106,included builds,5,main]) started.
+:shared:preAndroidMainBuild (Thread[#112,Execution worker Thread 6,5,main]) started.
+
+> Task :shared:preAndroidMainBuild UP-TO-DATE
+Skipping task ':shared:preAndroidMainBuild' as it has no actions.
+
+> Task :androidApp:preReleaseBuild UP-TO-DATE
+Skipping task ':androidApp:preReleaseBuild' as it has no actions.
+
+> Task :shared:kmpPartiallyResolvedDependenciesChecker
+Caching disabled for task ':shared:kmpPartiallyResolvedDependenciesChecker' because:
+  This task is not intended for execution
+Task ':shared:kmpPartiallyResolvedDependenciesChecker' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+Execution stopped by some action with message: null
+Resolve mutations for :shared:generateAndroidMainEmptyResourceFiles (Thread[#112,Execution worker Thread 6,5,main]) started.
+Resolve mutations for :shared:checkKotlinGradlePluginConfigurationErrors (Thread[#111,Execution worker Thread 5,5,main]) started.
+Resolve mutations for :androidApp:extractReleaseVersionControlInfo (Thread[#107,Execution worker,5,main]) started.
+:shared:checkKotlinGradlePluginConfigurationErrors (Thread[#111,Execution worker Thread 5,5,main]) started.
+
+> Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':shared:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+:shared:generateComposeResClass (Thread[#109,Execution worker Thread 3,5,main]) started.
+Resolve mutations for :androidApp:checkReleaseDuplicateClasses (Thread[#111,Execution worker Thread 5,5,main]) started.
+:shared:copyNonXmlValueResourcesForCommonMain (Thread[#115,Execution worker Thread 9,5,main]) started.
+:shared:copyNonXmlValueResourcesForAndroidMain (Thread[#113,Execution worker Thread 7,5,main]) started.
+Resolve mutations for :androidApp:generateReleaseResources (Thread[#114,Execution worker Thread 8,5,main]) started.
+Resolve mutations for :androidApp:javaPreCompileRelease (Thread[#110,Execution worker Thread 4,5,main]) started.
+:androidApp:extractReleaseVersionControlInfo (Thread[#107,Execution worker,5,main]) started.
+:shared:generateExpectResourceCollectorsForCommonMain (Thread[#108,Execution worker Thread 2,5,main]) started.
+:shared:generateAndroidMainEmptyResourceFiles (Thread[#112,Execution worker Thread 6,5,main]) started.
+:androidApp:generateReleaseResources (Thread[#114,Execution worker Thread 8,5,main]) started.
+:androidApp:checkReleaseDuplicateClasses (Thread[#111,Execution worker Thread 5,5,main]) started.
+:androidApp:javaPreCompileRelease (Thread[#110,Execution worker Thread 4,5,main]) started.
+Resolve mutations for :shared:prepareAndroidMainArtProfile (Thread[#106,included builds,5,main]) started.
+:shared:prepareAndroidMainArtProfile (Thread[#106,included builds,5,main]) started.
+
+> Task :shared:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/shared/build/generated/compose/resourceGenerator/preparedResources/androidMain/composeResources', not found
+Skipping task ':shared:copyNonXmlValueResourcesForAndroidMain' as it has no source files and no previous output files.
+:shared:convertXmlValueResourcesForAndroidMain (Thread[#113,Execution worker Thread 7,5,main]) started.
+
+> Task :shared:convertXmlValueResourcesForAndroidMain NO-SOURCE
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/shared/build/generated/compose/resourceGenerator/preparedResources/androidMain/composeResources', not found
+Skipping task ':shared:convertXmlValueResourcesForAndroidMain' as it has no source files and no previous output files.
+Resolve mutations for :shared:prepareComposeResourcesTaskForAndroidMain (Thread[#113,Execution worker Thread 7,5,main]) started.
+:shared:prepareComposeResourcesTaskForAndroidMain (Thread[#113,Execution worker Thread 7,5,main]) started.
+
+> Task :shared:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+Skipping task ':shared:prepareComposeResourcesTaskForAndroidMain' as it has no source files and no previous output files.
+Resolve mutations for :shared:generateResourceAccessorsForAndroidMain (Thread[#113,Execution worker Thread 7,5,main]) started.
+:shared:generateResourceAccessorsForAndroidMain (Thread[#113,Execution worker Thread 7,5,main]) started.
+
+> Task :shared:generateResourceAccessorsForAndroidMain NO-SOURCE
+Skipping task ':shared:generateResourceAccessorsForAndroidMain' as it has no source files and no previous output files.
+Resolve mutations for :shared:writeAndroidMainAarMetadata (Thread[#113,Execution worker Thread 7,5,main]) started.
+:shared:writeAndroidMainAarMetadata (Thread[#113,Execution worker Thread 7,5,main]) started.
+
+> Task :shared:generateExpectResourceCollectorsForCommonMain UP-TO-DATE
+Caching disabled for task ':shared:generateExpectResourceCollectorsForCommonMain' because:
+  IDE import task — not worth caching
+Skipping task ':shared:generateExpectResourceCollectorsForCommonMain' as it is up-to-date.
+
+> Task :shared:generateComposeResClass UP-TO-DATE
+Caching disabled for task ':shared:generateComposeResClass' because:
+  IDE import task — not worth caching
+Skipping task ':shared:generateComposeResClass' as it is up-to-date.
+
+> Task :shared:prepareAndroidMainArtProfile UP-TO-DATE
+Caching disabled for task ':shared:prepareAndroidMainArtProfile' because:
+  Caching has been disabled for the task
+Skipping task ':shared:prepareAndroidMainArtProfile' as it is up-to-date.
+Resolve mutations for :androidApp:mapReleaseSourceSetPaths (Thread[#108,Execution worker Thread 2,5,main]) started.
+
+> Task :androidApp:generateReleaseResources UP-TO-DATE
+Build cache key for task ':androidApp:generateReleaseResources' is b89265ab252c09d9425c6673d0e679aa
+Skipping task ':androidApp:generateReleaseResources' as it is up-to-date.
+work action resolve baseline-prof.txt (project :shared) (Thread[#106,included builds,5,main]) started.
+
+> Task :shared:copyNonXmlValueResourcesForCommonMain UP-TO-DATE
+Caching disabled for task ':shared:copyNonXmlValueResourcesForCommonMain' because:
+  IDE import task — not worth caching
+Skipping task ':shared:copyNonXmlValueResourcesForCommonMain' as it is up-to-date.
+
+> Task :androidApp:extractReleaseVersionControlInfo UP-TO-DATE
+Caching disabled for task ':androidApp:extractReleaseVersionControlInfo' because:
+  Caching has been disabled for the task
+Skipping task ':androidApp:extractReleaseVersionControlInfo' as it is up-to-date.
+Resolve mutations for :androidApp:createReleaseCompatibleScreenManifests (Thread[#109,Execution worker Thread 3,5,main]) started.
+Resolve mutations for :androidApp:mergeReleaseArtProfile (Thread[#106,included builds,5,main]) started.
+
+> Task :shared:generateAndroidMainEmptyResourceFiles UP-TO-DATE
+Caching disabled for task ':shared:generateAndroidMainEmptyResourceFiles' because:
+  Caching has been disabled for the task
+Skipping task ':shared:generateAndroidMainEmptyResourceFiles' as it is up-to-date.
+:shared:convertXmlValueResourcesForCommonMain (Thread[#115,Execution worker Thread 9,5,main]) started.
+
+> Task :androidApp:javaPreCompileRelease UP-TO-DATE
+Build cache key for task ':androidApp:javaPreCompileRelease' is 0d7b8074e86590ba2c190ef36d3559b0
+Skipping task ':androidApp:javaPreCompileRelease' as it is up-to-date.
+work action resolve res (project :shared) (Thread[#112,Execution worker Thread 6,5,main]) started.
+:androidApp:mergeReleaseArtProfile (Thread[#106,included builds,5,main]) started.
+
+> Task :shared:writeAndroidMainAarMetadata UP-TO-DATE
+Caching disabled for task ':shared:writeAndroidMainAarMetadata' because:
+  Caching has been disabled for the task
+Skipping task ':shared:writeAndroidMainAarMetadata' as it is up-to-date.
+work action resolve aar-metadata.properties (project :shared) (Thread[#113,Execution worker Thread 7,5,main]) started.
+Resolve mutations for :shared:processAndroidMainManifest (Thread[#110,Execution worker Thread 4,5,main]) started.
+Resolve mutations for :androidApp:processReleaseNavigationResources (Thread[#112,Execution worker Thread 6,5,main]) started.
+:androidApp:createReleaseCompatibleScreenManifests (Thread[#109,Execution worker Thread 3,5,main]) started.
+Resolve mutations for :androidApp:extractDeepLinksRelease (Thread[#107,Execution worker,5,main]) started.
+:androidApp:mapReleaseSourceSetPaths (Thread[#108,Execution worker Thread 2,5,main]) started.
+Resolve mutations for :androidApp:packageReleaseResources (Thread[#114,Execution worker Thread 8,5,main]) started.
+:shared:processAndroidMainManifest (Thread[#110,Execution worker Thread 4,5,main]) started.
+Resolve mutations for :androidApp:checkReleaseAarMetadata (Thread[#113,Execution worker Thread 7,5,main]) started.
+:androidApp:processReleaseNavigationResources (Thread[#112,Execution worker Thread 6,5,main]) started.
+:androidApp:extractDeepLinksRelease (Thread[#107,Execution worker,5,main]) started.
+:androidApp:checkReleaseAarMetadata (Thread[#113,Execution worker Thread 7,5,main]) started.
+:androidApp:packageReleaseResources (Thread[#114,Execution worker Thread 8,5,main]) started.
+
+> Task :shared:convertXmlValueResourcesForCommonMain NO-SOURCE
+Skipping task ':shared:convertXmlValueResourcesForCommonMain' as it has no source files and no previous output files.
+Resolve mutations for :shared:prepareComposeResourcesTaskForCommonMain (Thread[#115,Execution worker Thread 9,5,main]) started.
+:shared:prepareComposeResourcesTaskForCommonMain (Thread[#115,Execution worker Thread 9,5,main]) started.
+
+> Task :androidApp:mapReleaseSourceSetPaths UP-TO-DATE
+Caching disabled for task ':androidApp:mapReleaseSourceSetPaths' because:
+  Caching has been disabled for the task
+Skipping task ':androidApp:mapReleaseSourceSetPaths' as it is up-to-date.
+Resolve mutations for :shared:mapAndroidMainSourceSetPaths (Thread[#108,Execution worker Thread 2,5,main]) started.
+:shared:mapAndroidMainSourceSetPaths (Thread[#108,Execution worker Thread 2,5,main]) started.
+
+> Task :androidApp:extractDeepLinksRelease UP-TO-DATE
+Build cache key for task ':androidApp:extractDeepLinksRelease' is 6e8350da612641e71b39b9e25e8476f8
+Skipping task ':androidApp:extractDeepLinksRelease' as it is up-to-date.
+Resolve mutations for :androidApp:extractProguardFiles (Thread[#107,Execution worker,5,main]) started.
+:androidApp:extractProguardFiles (Thread[#107,Execution worker,5,main]) started.
+
+> Task :shared:mapAndroidMainSourceSetPaths UP-TO-DATE
+Caching disabled for task ':shared:mapAndroidMainSourceSetPaths' because:
+  Caching has been disabled for the task
+Skipping task ':shared:mapAndroidMainSourceSetPaths' as it is up-to-date.
+work action resolve file-map.txt (project :shared) (Thread[#108,Execution worker Thread 2,5,main]) started.
+Resolve mutations for :androidApp:mergeReleaseStartupProfile (Thread[#108,Execution worker Thread 2,5,main]) started.
+:androidApp:mergeReleaseStartupProfile (Thread[#108,Execution worker Thread 2,5,main]) started.
+
+> Task :shared:processAndroidMainManifest UP-TO-DATE
+Build cache key for task ':shared:processAndroidMainManifest' is da4cfb40764baa4747f220d7ed98b20b
+Skipping task ':shared:processAndroidMainManifest' as it is up-to-date.
+work action resolve AndroidManifest.xml (project :shared) (Thread[#110,Execution worker Thread 4,5,main]) started.
+
+> Task :androidApp:extractProguardFiles UP-TO-DATE
+Caching disabled for task ':androidApp:extractProguardFiles' because:
+  Fast task
+Skipping task ':androidApp:extractProguardFiles' as it is up-to-date.
+Resolve mutations for :androidApp:processReleaseMainManifest (Thread[#110,Execution worker Thread 4,5,main]) started.
+Resolve mutations for :androidApp:mergeReleaseJniLibFolders (Thread[#107,Execution worker,5,main]) started.
+:androidApp:mergeReleaseJniLibFolders (Thread[#107,Execution worker,5,main]) started.
+:androidApp:processReleaseMainManifest (Thread[#110,Execution worker Thread 4,5,main]) started.
+
+> Task :androidApp:mergeReleaseStartupProfile UP-TO-DATE
+Caching disabled for task ':androidApp:mergeReleaseStartupProfile' because:
+  Simple merging task
+Skipping task ':androidApp:mergeReleaseStartupProfile' as it is up-to-date.
+Resolve mutations for :shared:mergeAndroidMainJniLibFolders (Thread[#108,Execution worker Thread 2,5,main]) started.
+:shared:mergeAndroidMainJniLibFolders (Thread[#108,Execution worker Thread 2,5,main]) started.
+
+> Task :shared:prepareComposeResourcesTaskForCommonMain UP-TO-DATE
+Caching disabled for task ':shared:prepareComposeResourcesTaskForCommonMain' because:
+  IDE import task — not worth caching
+Skipping task ':shared:prepareComposeResourcesTaskForCommonMain' as it is up-to-date.
+Resolve mutations for :shared:copyAndroidMainComposeResourcesToAndroidAssets (Thread[#115,Execution worker Thread 9,5,main]) started.
+:shared:copyAndroidMainComposeResourcesToAndroidAssets (Thread[#115,Execution worker Thread 9,5,main]) started.
+
+> Task :shared:mergeAndroidMainJniLibFolders UP-TO-DATE
+Caching disabled for task ':shared:mergeAndroidMainJniLibFolders' because:
+  Simple merging task
+Skipping task ':shared:mergeAndroidMainJniLibFolders' as it is up-to-date.
+
+> Task :androidApp:mergeReleaseJniLibFolders UP-TO-DATE
+Caching disabled for task ':androidApp:mergeReleaseJniLibFolders' because:
+  Simple merging task
+Skipping task ':androidApp:mergeReleaseJniLibFolders' as it is up-to-date.
+Resolve mutations for :shared:generateResourceAccessorsForCommonMain (Thread[#108,Execution worker Thread 2,5,main]) started.
+Resolve mutations for :shared:mergeAndroidMainNativeLibs (Thread[#107,Execution worker,5,main]) started.
+:shared:generateResourceAccessorsForCommonMain (Thread[#108,Execution worker Thread 2,5,main]) started.
+:shared:mergeAndroidMainNativeLibs (Thread[#107,Execution worker,5,main]) started.
+
+> Task :shared:copyAndroidMainComposeResourcesToAndroidAssets UP-TO-DATE
+Caching disabled for task ':shared:copyAndroidMainComposeResourcesToAndroidAssets' because:
+  Not worth caching — fast file copy operation
+Skipping task ':shared:copyAndroidMainComposeResourcesToAndroidAssets' as it is up-to-date.
+Resolve mutations for :shared:mergeAndroidMainAssets (Thread[#115,Execution worker Thread 9,5,main]) started.
+:shared:mergeAndroidMainAssets (Thread[#115,Execution worker Thread 9,5,main]) started.
+
+> Task :shared:mergeAndroidMainNativeLibs NO-SOURCE
+Skipping task ':shared:mergeAndroidMainNativeLibs' as it has no source files and no previous output files.
+Resolve mutations for :shared:packageAndroidMainResources (Thread[#107,Execution worker,5,main]) started.
+:shared:packageAndroidMainResources (Thread[#107,Execution worker,5,main]) started.
+
+> Task :shared:generateResourceAccessorsForCommonMain UP-TO-DATE
+Caching disabled for task ':shared:generateResourceAccessorsForCommonMain' because:
+  IDE import task — not worth caching
+Skipping task ':shared:generateResourceAccessorsForCommonMain' as it is up-to-date.
+Resolve mutations for :shared:generateActualResourceCollectorsForAndroidMain (Thread[#108,Execution worker Thread 2,5,main]) started.
+:shared:generateActualResourceCollectorsForAndroidMain (Thread[#108,Execution worker Thread 2,5,main]) started.
+
+> Task :shared:generateActualResourceCollectorsForAndroidMain UP-TO-DATE
+Caching disabled for task ':shared:generateActualResourceCollectorsForAndroidMain' because:
+  IDE import task — not worth caching
+Skipping task ':shared:generateActualResourceCollectorsForAndroidMain' as it is up-to-date.
+Resolve mutations for :shared:copyAndroidMainJniLibsProjectOnly (Thread[#108,Execution worker Thread 2,5,main]) started.
+:shared:copyAndroidMainJniLibsProjectOnly (Thread[#108,Execution worker Thread 2,5,main]) started.
+
+> Task :shared:mergeAndroidMainAssets UP-TO-DATE
+Caching disabled for task ':shared:mergeAndroidMainAssets' because:
+  Simple merging task
+Skipping task ':shared:mergeAndroidMainAssets' as it is up-to-date.
+work action resolve mergeAndroidMainAssets (project :shared) (Thread[#115,Execution worker Thread 9,5,main]) started.
+Resolve mutations for :androidApp:mergeReleaseAssets (Thread[#115,Execution worker Thread 9,5,main]) started.
+
+> Task :shared:packageAndroidMainResources UP-TO-DATE
+Build cache key for task ':shared:packageAndroidMainResources' is ce683d16766460bd1e2b629a4efd8324
+Skipping task ':shared:packageAndroidMainResources' as it is up-to-date.
+:androidApp:mergeReleaseAssets (Thread[#115,Execution worker Thread 9,5,main]) started.
+
+> Task :androidApp:packageReleaseResources UP-TO-DATE
+Build cache key for task ':androidApp:packageReleaseResources' is f835a6c5405c8537846f35bc4198f101
+Skipping task ':androidApp:packageReleaseResources' as it is up-to-date.
+Resolve mutations for :shared:parseAndroidMainLocalResources (Thread[#107,Execution worker,5,main]) started.
+work action resolve res (project :shared) (Thread[#114,Execution worker Thread 8,5,main]) started.
+
+> Task :shared:copyAndroidMainJniLibsProjectOnly UP-TO-DATE
+Caching disabled for task ':shared:copyAndroidMainJniLibsProjectOnly' because:
+  Caching has been disabled for the task
+Skipping task ':shared:copyAndroidMainJniLibsProjectOnly' as it is up-to-date.
+Resolve mutations for :androidApp:mergeReleaseResources (Thread[#114,Execution worker Thread 8,5,main]) started.
+:shared:parseAndroidMainLocalResources (Thread[#107,Execution worker,5,main]) started.
+Resolve mutations for :shared:compileAndroidMainLibraryResources (Thread[#108,Execution worker Thread 2,5,main]) started.
+:androidApp:mergeReleaseResources (Thread[#114,Execution worker Thread 8,5,main]) started.
+:shared:compileAndroidMainLibraryResources (Thread[#108,Execution worker Thread 2,5,main]) started.
+
+> Task :shared:compileAndroidMainLibraryResources UP-TO-DATE
+Build cache key for task ':shared:compileAndroidMainLibraryResources' is eabafe9b83177b7c32e77b3c594137f8
+Skipping task ':shared:compileAndroidMainLibraryResources' as it is up-to-date.
+work action resolve out (project :shared) (Thread[#108,Execution worker Thread 2,5,main]) started.
+work action resolve jni (project :shared) (Thread[#108,Execution worker Thread 2,5,main]) started.
+Resolve mutations for :androidApp:mergeReleaseNativeLibs (Thread[#108,Execution worker Thread 2,5,main]) started.
+:androidApp:mergeReleaseNativeLibs (Thread[#108,Execution worker Thread 2,5,main]) started.
+
+> Task :shared:parseAndroidMainLocalResources UP-TO-DATE
+Build cache key for task ':shared:parseAndroidMainLocalResources' is 7382b61fc38e4cfb3639189f93bb20dc
+Skipping task ':shared:parseAndroidMainLocalResources' as it is up-to-date.
+Resolve mutations for :shared:generateAndroidMainRFile (Thread[#107,Execution worker,5,main]) started.
+:shared:generateAndroidMainRFile (Thread[#107,Execution worker,5,main]) started.
+
+> Task :androidApp:createReleaseCompatibleScreenManifests
+Caching disabled for task ':androidApp:createReleaseCompatibleScreenManifests' because:
+  Caching has been disabled for the task
+Task ':androidApp:createReleaseCompatibleScreenManifests' is not up-to-date because:
+  Value of input property 'variantOutputs.$0.outputFileName' has changed for task ':androidApp:createReleaseCompatibleScreenManifests'
+Resolve mutations for :androidApp:writeReleaseAppMetadata (Thread[#109,Execution worker Thread 3,5,main]) started.
+
+> Task :shared:generateAndroidMainRFile UP-TO-DATE
+Build cache key for task ':shared:generateAndroidMainRFile' is c7a97d18408e32965ce44485a881b84b
+Skipping task ':shared:generateAndroidMainRFile' as it is up-to-date.
+Resolve mutations for :shared:compileAndroidMain (Thread[#107,Execution worker,5,main]) started.
+work action resolve package-aware-r.txt (project :shared) (Thread[#109,Execution worker Thread 3,5,main]) started.
+:androidApp:writeReleaseAppMetadata (Thread[#109,Execution worker Thread 3,5,main]) started.
+:shared:compileAndroidMain (Thread[#107,Execution worker,5,main]) started.
+
+> Task :androidApp:writeReleaseAppMetadata UP-TO-DATE
+Caching disabled for task ':androidApp:writeReleaseAppMetadata' because:
+  Caching has been disabled for the task
+Skipping task ':androidApp:writeReleaseAppMetadata' as it is up-to-date.
+Resolve mutations for :androidApp:collectReleaseDependencies (Thread[#109,Execution worker Thread 3,5,main]) started.
+:androidApp:collectReleaseDependencies (Thread[#109,Execution worker Thread 3,5,main]) started.
+
+> Task :androidApp:collectReleaseDependencies UP-TO-DATE
+Caching disabled for task ':androidApp:collectReleaseDependencies' because:
+  Caching has been disabled for the task
+Skipping task ':androidApp:collectReleaseDependencies' as it is up-to-date.
+Resolve mutations for :androidApp:configureReleaseDependencies (Thread[#109,Execution worker Thread 3,5,main]) started.
+:androidApp:configureReleaseDependencies (Thread[#109,Execution worker Thread 3,5,main]) started.
+
+> Task :androidApp:configureReleaseDependencies UP-TO-DATE
+Caching disabled for task ':androidApp:configureReleaseDependencies' because:
+  Caching has been disabled for the task
+Skipping task ':androidApp:configureReleaseDependencies' as it is up-to-date.
+Resolve mutations for :shared:prepareLintJarForPublish (Thread[#109,Execution worker Thread 3,5,main]) started.
+:shared:prepareLintJarForPublish (Thread[#109,Execution worker Thread 3,5,main]) started.
+
+> Task :shared:prepareLintJarForPublish UP-TO-DATE
+Caching disabled for task ':shared:prepareLintJarForPublish' because:
+  Caching has been disabled for the task
+Skipping task ':shared:prepareLintJarForPublish' as it is up-to-date.
+work action resolve lint.jar (project :shared) (Thread[#109,Execution worker Thread 3,5,main]) started.
+work action resolve lint.jar (project :shared) (Thread[#109,Execution worker Thread 3,5,main]) started.
+Resolve mutations for :shared:checkAndroidMainAarMetadata (Thread[#109,Execution worker Thread 3,5,main]) started.
+:shared:checkAndroidMainAarMetadata (Thread[#109,Execution worker Thread 3,5,main]) started.
+
+> Task :androidApp:checkReleaseDuplicateClasses UP-TO-DATE
+Caching disabled for task ':androidApp:checkReleaseDuplicateClasses' because:
+  Caching has been disabled for the task
+Skipping task ':androidApp:checkReleaseDuplicateClasses' as it is up-to-date.
+Resolve mutations for :shared:extractAndroidMainAnnotations (Thread[#111,Execution worker Thread 5,5,main]) started.
+:shared:extractAndroidMainAnnotations (Thread[#111,Execution worker Thread 5,5,main]) started.
+
+> Task :shared:extractAndroidMainAnnotations UP-TO-DATE
+Build cache key for task ':shared:extractAndroidMainAnnotations' is f6dc6d7bb8cefd23ecae794079b92d33
+Skipping task ':shared:extractAndroidMainAnnotations' as it is up-to-date.
+work action Unknown value (Thread[#111,Execution worker Thread 5,5,main]) started.
+Resolve mutations for :androidApp:parseReleaseIntegrityConfig (Thread[#111,Execution worker Thread 5,5,main]) started.
+:androidApp:parseReleaseIntegrityConfig (Thread[#111,Execution worker Thread 5,5,main]) started.
+
+> Task :androidApp:parseReleaseIntegrityConfig UP-TO-DATE
+Build cache key for task ':androidApp:parseReleaseIntegrityConfig' is cf4ba411f9cdca3cccc02b92c3ca629f
+Skipping task ':androidApp:parseReleaseIntegrityConfig' as it is up-to-date.
+
+> Task :androidApp:mergeReleaseArtProfile UP-TO-DATE
+Caching disabled for task ':androidApp:mergeReleaseArtProfile' because:
+  Simple merging task
+Skipping task ':androidApp:mergeReleaseArtProfile' as it is up-to-date.
+
+> Task :androidApp:mergeReleaseAssets UP-TO-DATE
+Caching disabled for task ':androidApp:mergeReleaseAssets' because:
+  Simple merging task
+Skipping task ':androidApp:mergeReleaseAssets' as it is up-to-date.
+
+> Task :shared:checkAndroidMainAarMetadata UP-TO-DATE
+Caching disabled for task ':shared:checkAndroidMainAarMetadata' because:
+  Caching has been disabled for the task
+Skipping task ':shared:checkAndroidMainAarMetadata' as it is up-to-date.
+
+> Task :androidApp:checkReleaseAarMetadata UP-TO-DATE
+Caching disabled for task ':androidApp:checkReleaseAarMetadata' because:
+  Caching has been disabled for the task
+Skipping task ':androidApp:checkReleaseAarMetadata' as it is up-to-date.
+
+> Task :androidApp:mergeReleaseResources UP-TO-DATE
+Build cache key for task ':androidApp:mergeReleaseResources' is 471235160e95a9ef4a9536469627c280
+Skipping task ':androidApp:mergeReleaseResources' as it is up-to-date.
+
+> Task :androidApp:processReleaseNavigationResources UP-TO-DATE
+Build cache key for task ':androidApp:processReleaseNavigationResources' is 803944b490fec957e943f5d5a2f1edd9
+Skipping task ':androidApp:processReleaseNavigationResources' as it is up-to-date.
+Resolve mutations for :androidApp:parseReleaseLocalResources (Thread[#112,Execution worker Thread 6,5,main]) started.
+Resolve mutations for :androidApp:compileReleaseNavigationResources (Thread[#114,Execution worker Thread 8,5,main]) started.
+:androidApp:parseReleaseLocalResources (Thread[#112,Execution worker Thread 6,5,main]) started.
+:androidApp:compileReleaseNavigationResources (Thread[#114,Execution worker Thread 8,5,main]) started.
+
+> Task :androidApp:compileReleaseNavigationResources UP-TO-DATE
+Build cache key for task ':androidApp:compileReleaseNavigationResources' is 52726bca758cd982f70afc99812c4492
+Skipping task ':androidApp:compileReleaseNavigationResources' as it is up-to-date.
+
+> Task :androidApp:parseReleaseLocalResources UP-TO-DATE
+Build cache key for task ':androidApp:parseReleaseLocalResources' is 7a83ef5ec921093fd59d1f5c34e26575
+Skipping task ':androidApp:parseReleaseLocalResources' as it is up-to-date.
+Resolve mutations for :androidApp:generateReleaseRFile (Thread[#112,Execution worker Thread 6,5,main]) started.
+:androidApp:generateReleaseRFile (Thread[#112,Execution worker Thread 6,5,main]) started.
+
+> Task :androidApp:generateReleaseRFile UP-TO-DATE
+Build cache key for task ':androidApp:generateReleaseRFile' is b076326569fa454deaf23f20a72eacf0
+Skipping task ':androidApp:generateReleaseRFile' as it is up-to-date.
+
+> Task :androidApp:mergeReleaseNativeLibs UP-TO-DATE
+Caching disabled for task ':androidApp:mergeReleaseNativeLibs' because:
+  Caching has been disabled for the task
+Skipping task ':androidApp:mergeReleaseNativeLibs' as it is up-to-date.
+Resolve mutations for :androidApp:stripReleaseDebugSymbols (Thread[#108,Execution worker Thread 2,5,main]) started.
+:androidApp:stripReleaseDebugSymbols (Thread[#108,Execution worker Thread 2,5,main]) started.
+
+> Task :androidApp:stripReleaseDebugSymbols UP-TO-DATE
+Caching disabled for task ':androidApp:stripReleaseDebugSymbols' because:
+  Caching has been disabled for the task
+Skipping task ':androidApp:stripReleaseDebugSymbols' as it is up-to-date.
+Resolve mutations for :androidApp:extractReleaseNativeDebugMetadata (Thread[#108,Execution worker Thread 2,5,main]) started.
+:androidApp:extractReleaseNativeDebugMetadata (Thread[#108,Execution worker Thread 2,5,main]) started.
+
+> Task :androidApp:extractReleaseNativeDebugMetadata UP-TO-DATE
+Build cache key for task ':androidApp:extractReleaseNativeDebugMetadata' is 21eac893e2d92f9f139300c8588fdc59
+Skipping task ':androidApp:extractReleaseNativeDebugMetadata' as it is up-to-date.
+
+> Task :shared:compileAndroidMain UP-TO-DATE
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/shared/build/generated/compose/resourceGenerator/kotlin/androidMainResourceAccessors', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/shared/build/generated/compose/resourceGenerator/kotlin/androidMainResourceAccessors', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/shared/build/generated/compose/resourceGenerator/kotlin/androidMainResourceAccessors', not found
+Build cache key for task ':shared:compileAndroidMain' is 5dd583c9c5d6b447b4a81a3fc89eaba1
+Skipping task ':shared:compileAndroidMain' as it is up-to-date.
+Resolve mutations for :shared:bundleAndroidMainClassesToRuntimeJar (Thread[#106,included builds,5,main]) started.
+Resolve mutations for :shared:bundleAndroidMainClassesToCompileJar (Thread[#111,Execution worker Thread 5,5,main]) started.
+Resolve mutations for :shared:processAndroidMainJavaRes (Thread[#107,Execution worker,5,main]) started.
+:shared:bundleAndroidMainClassesToRuntimeJar (Thread[#106,included builds,5,main]) started.
+:shared:processAndroidMainJavaRes (Thread[#107,Execution worker,5,main]) started.
+:shared:bundleAndroidMainClassesToCompileJar (Thread[#111,Execution worker Thread 5,5,main]) started.
+
+> Task :shared:bundleAndroidMainClassesToRuntimeJar UP-TO-DATE
+Caching disabled for task ':shared:bundleAndroidMainClassesToRuntimeJar' because:
+  Simple merging task
+Skipping task ':shared:bundleAndroidMainClassesToRuntimeJar' as it is up-to-date.
+work action resolve classes.jar (project :shared) (Thread[#106,included builds,5,main]) started.
+
+> Task :androidApp:processReleaseMainManifest UP-TO-DATE
+Build cache key for task ':androidApp:processReleaseMainManifest' is c78684ee08c113681e8100cd131075fc
+Skipping task ':androidApp:processReleaseMainManifest' as it is up-to-date.
+Resolve mutations for :androidApp:processReleaseManifest (Thread[#110,Execution worker Thread 4,5,main]) started.
+:androidApp:processReleaseManifest (Thread[#110,Execution worker Thread 4,5,main]) started.
+
+> Task :shared:bundleAndroidMainClassesToCompileJar UP-TO-DATE
+Caching disabled for task ':shared:bundleAndroidMainClassesToCompileJar' because:
+  Simple merging task
+Skipping task ':shared:bundleAndroidMainClassesToCompileJar' as it is up-to-date.
+work action resolve classes.jar (project :shared) (Thread[#111,Execution worker Thread 5,5,main]) started.
+Resolve mutations for :androidApp:compileReleaseKotlin (Thread[#111,Execution worker Thread 5,5,main]) started.
+:androidApp:compileReleaseKotlin (Thread[#111,Execution worker Thread 5,5,main]) started.
+
+> Task :shared:processAndroidMainJavaRes UP-TO-DATE
+Caching disabled for task ':shared:processAndroidMainJavaRes' because:
+  Caching has been disabled for the task
+Skipping task ':shared:processAndroidMainJavaRes' as it is up-to-date.
+Resolve mutations for :shared:createFullJarAndroidMain (Thread[#107,Execution worker,5,main]) started.
+work action resolve out (project :shared) (Thread[#115,Execution worker Thread 9,5,main]) started.
+Resolve mutations for :shared:mergeAndroidMainJavaResource (Thread[#115,Execution worker Thread 9,5,main]) started.
+:shared:createFullJarAndroidMain (Thread[#107,Execution worker,5,main]) started.
+:shared:mergeAndroidMainJavaResource (Thread[#115,Execution worker Thread 9,5,main]) started.
+
+> Task :shared:createFullJarAndroidMain UP-TO-DATE
+Caching disabled for task ':shared:createFullJarAndroidMain' because:
+  Simple merging task
+Skipping task ':shared:createFullJarAndroidMain' as it is up-to-date.
+work action resolve full.jar (project :shared) (Thread[#107,Execution worker,5,main]) started.
+ExtractProGuardRulesTransform (Thread[#107,Execution worker,5,main]) started.
+work action resolve full.jar (project :shared) (Thread[#114,Execution worker Thread 8,5,main]) started.
+
+> Task :shared:mergeAndroidMainJavaResource UP-TO-DATE
+Caching disabled for task ':shared:mergeAndroidMainJavaResource' because:
+  Caching has been disabled for the task
+Skipping task ':shared:mergeAndroidMainJavaResource' as it is up-to-date.
+Resolve mutations for :shared:syncAndroidMainLibJars (Thread[#115,Execution worker Thread 9,5,main]) started.
+:shared:syncAndroidMainLibJars (Thread[#115,Execution worker Thread 9,5,main]) started.
+FilterShrinkerRulesTransform (Thread[#107,Execution worker,5,main]) started.
+
+> Task :shared:syncAndroidMainLibJars UP-TO-DATE
+Build cache key for task ':shared:syncAndroidMainLibJars' is aa2898b8365e3e9d5a0529d716f1dd21
+Skipping task ':shared:syncAndroidMainLibJars' as it is up-to-date.
+Resolve mutations for :shared:bundleAndroidMainLocalLintAar (Thread[#115,Execution worker Thread 9,5,main]) started.
+:shared:bundleAndroidMainLocalLintAar (Thread[#115,Execution worker Thread 9,5,main]) started.
+
+> Task :shared:bundleAndroidMainLocalLintAar UP-TO-DATE
+Caching disabled for task ':shared:bundleAndroidMainLocalLintAar' because:
+  Caching has been disabled for the task
+Skipping task ':shared:bundleAndroidMainLocalLintAar' as it is up-to-date.
+work action resolve out.aar (project :shared) (Thread[#115,Execution worker Thread 9,5,main]) started.
+work action resolve out.aar (project :shared) (Thread[#107,Execution worker,5,main]) started.
+ExtractAarTransform (Thread[#115,Execution worker Thread 9,5,main]) started.
+ExtractAarTransform (Thread[#107,Execution worker,5,main]) started.
+
+> Task :androidApp:compileReleaseKotlin UP-TO-DATE
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/main/java', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/release/java', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/release/kotlin', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/main/java', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/release/java', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/main/java', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/release/java', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/release/kotlin', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/main/java', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/release/java', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/main/java', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/release/java', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/release/kotlin', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/main/java', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/release/java', not found
+Build cache key for task ':androidApp:compileReleaseKotlin' is 6a61ddef9a0130e708e49c88ba7ddf76
+Skipping task ':androidApp:compileReleaseKotlin' as it is up-to-date.
+Resolve mutations for :androidApp:compileReleaseJavaWithJavac (Thread[#111,Execution worker Thread 5,5,main]) started.
+Resolve mutations for :androidApp:processReleaseJavaRes (Thread[#115,Execution worker Thread 9,5,main]) started.
+:androidApp:processReleaseJavaRes (Thread[#115,Execution worker Thread 9,5,main]) started.
+:androidApp:compileReleaseJavaWithJavac (Thread[#111,Execution worker Thread 5,5,main]) started.
+
+> Task :androidApp:compileReleaseJavaWithJavac NO-SOURCE
+Skipping task ':androidApp:compileReleaseJavaWithJavac' as it has no source files and no previous output files.
+Resolve mutations for :androidApp:generateReleaseLintVitalReportModel (Thread[#111,Execution worker Thread 5,5,main]) started.
+Resolve mutations for :androidApp:lintVitalAnalyzeRelease (Thread[#109,Execution worker Thread 3,5,main]) started.
+
+> Task :androidApp:processReleaseJavaRes UP-TO-DATE
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/main/resources', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/release/resources', not found
+Caching disabled for task ':androidApp:processReleaseJavaRes' because:
+  Caching has been disabled for the task
+Skipping task ':androidApp:processReleaseJavaRes' as it is up-to-date.
+Resolve mutations for :androidApp:mergeReleaseJavaResource (Thread[#115,Execution worker Thread 9,5,main]) started.
+:androidApp:generateReleaseLintVitalReportModel (Thread[#111,Execution worker Thread 5,5,main]) started.
+:androidApp:mergeReleaseJavaResource (Thread[#115,Execution worker Thread 9,5,main]) started.
+:androidApp:lintVitalAnalyzeRelease (Thread[#109,Execution worker Thread 3,5,main]) started.
+
+> Task :androidApp:processReleaseManifest
+Build cache key for task ':androidApp:processReleaseManifest' is f0fff6bb0f107d287615811bd8980ffe
+Task ':androidApp:processReleaseManifest' is not up-to-date because:
+  Value of input property 'outputsHandler.variantOutputs.$0.outputFileName' has changed for task ':androidApp:processReleaseManifest'
+Stored cache entry for task ':androidApp:processReleaseManifest' with cache key f0fff6bb0f107d287615811bd8980ffe
+Resolve mutations for :androidApp:processReleaseManifestForPackage (Thread[#110,Execution worker Thread 4,5,main]) started.
+:androidApp:processReleaseManifestForPackage (Thread[#110,Execution worker Thread 4,5,main]) started.
+
+> Task :androidApp:processReleaseManifestForPackage UP-TO-DATE
+Build cache key for task ':androidApp:processReleaseManifestForPackage' is f7c657a1aeb8eb0d73214ab445284399
+Skipping task ':androidApp:processReleaseManifestForPackage' as it is up-to-date.
+Resolve mutations for :androidApp:processReleaseResources (Thread[#110,Execution worker Thread 4,5,main]) started.
+:androidApp:processReleaseResources (Thread[#110,Execution worker Thread 4,5,main]) started.
+
+> Task :androidApp:mergeReleaseJavaResource UP-TO-DATE
+Caching disabled for task ':androidApp:mergeReleaseJavaResource' because:
+  Caching has been disabled for the task
+Skipping task ':androidApp:mergeReleaseJavaResource' as it is up-to-date.
+
+> Task :androidApp:lintVitalAnalyzeRelease UP-TO-DATE
+Build cache key for task ':androidApp:lintVitalAnalyzeRelease' is 8c182549e090e7225fbb773e2c3af1db
+Skipping task ':androidApp:lintVitalAnalyzeRelease' as it is up-to-date.
+
+> Task :androidApp:generateReleaseLintVitalReportModel UP-TO-DATE
+Caching disabled for task ':androidApp:generateReleaseLintVitalReportModel' because:
+  Caching has been disabled for the task
+Skipping task ':androidApp:generateReleaseLintVitalReportModel' as it is up-to-date.
+Resolve mutations for :androidApp:lintVitalReportRelease (Thread[#109,Execution worker Thread 3,5,main]) started.
+:androidApp:lintVitalReportRelease (Thread[#109,Execution worker Thread 3,5,main]) started.
+
+> Task :androidApp:lintVitalReportRelease UP-TO-DATE
+Caching disabled for task ':androidApp:lintVitalReportRelease' because:
+  Caching has been disabled for the task
+Skipping task ':androidApp:lintVitalReportRelease' as it is up-to-date.
+Resolve mutations for :androidApp:lintVitalRelease (Thread[#109,Execution worker Thread 3,5,main]) started.
+:androidApp:lintVitalRelease (Thread[#109,Execution worker Thread 3,5,main]) started.
+
+> Task :androidApp:lintVitalRelease
+Caching disabled for task ':androidApp:lintVitalRelease' because:
+  Caching has been disabled for the task
+Task ':androidApp:lintVitalRelease' is not up-to-date because:
+  Task.upToDateWhen is false.
+
+> Task :androidApp:processReleaseResources
+Build cache key for task ':androidApp:processReleaseResources' is f239c65474482c683c0986c5756f8c6a
+Task ':androidApp:processReleaseResources' is not up-to-date because:
+  Value of input property 'outputsHandler.variantOutputs.$0.outputFileName' has changed for task ':androidApp:processReleaseResources'
+The input changes require a full rebuild for incremental task ':androidApp:processReleaseResources'.
+AAPT2 aapt2-9.1.1-14792394-osx Daemon #0: starting
+Aapt output file /Users/elieoko/AndroidStudioProjects/pnsa/androidApp/build/intermediates/linked_resources_proto_format/release/processReleaseResources/linked-resources-proto-format-release.ap_
+Stored cache entry for task ':androidApp:processReleaseResources' with cache key f239c65474482c683c0986c5756f8c6a
+Resolve mutations for :androidApp:expandReleaseArtProfileWildcards (Thread[#110,Execution worker Thread 4,5,main]) started.
+Resolve mutations for :androidApp:mergeReleaseGeneratedProguardFiles (Thread[#109,Execution worker Thread 3,5,main]) started.
+Resolve mutations for :androidApp:produceReleaseComposeMapping (Thread[#112,Execution worker Thread 6,5,main]) started.
+:androidApp:mergeReleaseGeneratedProguardFiles (Thread[#109,Execution worker Thread 3,5,main]) started.
+:androidApp:produceReleaseComposeMapping (Thread[#112,Execution worker Thread 6,5,main]) started.
+:androidApp:expandReleaseArtProfileWildcards (Thread[#110,Execution worker Thread 4,5,main]) started.
+
+> Task :androidApp:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+Caching disabled for task ':androidApp:mergeReleaseGeneratedProguardFiles' because:
+  Simple merging task
+Skipping task ':androidApp:mergeReleaseGeneratedProguardFiles' as it is up-to-date.
+
+> Task :androidApp:produceReleaseComposeMapping UP-TO-DATE
+Build cache key for task ':androidApp:produceReleaseComposeMapping' is 7cc9aacd8aea175346f8c83aa0b639a1
+Skipping task ':androidApp:produceReleaseComposeMapping' as it is up-to-date.
+Resolve mutations for :androidApp:reportReleaseComposeMappingErrors (Thread[#112,Execution worker Thread 6,5,main]) started.
+:androidApp:reportReleaseComposeMappingErrors (Thread[#112,Execution worker Thread 6,5,main]) started.
+
+> Task :androidApp:reportReleaseComposeMappingErrors
+Caching disabled for task ':androidApp:reportReleaseComposeMappingErrors' because:
+  Logs warnings reported by worker from the previous task
+Task ':androidApp:reportReleaseComposeMappingErrors' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+
+> Task :androidApp:expandReleaseArtProfileWildcards UP-TO-DATE
+Build cache key for task ':androidApp:expandReleaseArtProfileWildcards' is 4b3e6b7b31b97c54742bb7f057ccc5d0
+Skipping task ':androidApp:expandReleaseArtProfileWildcards' as it is up-to-date.
+Resolve mutations for :androidApp:minifyReleaseWithR8 (Thread[#110,Execution worker Thread 4,5,main]) started.
+:androidApp:minifyReleaseWithR8 (Thread[#110,Execution worker Thread 4,5,main]) started.
+
+> Task :androidApp:minifyReleaseWithR8
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/main/keepRules', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/release/keepRules', not found
+Build cache key for task ':androidApp:minifyReleaseWithR8' is ae90fce5b68231c607b3a90636d328aa
+Task ':androidApp:minifyReleaseWithR8' is not up-to-date because:
+  Value of input property 'resourceShrinkingParams.multiOutputHandler.variantOutputs.$0.outputFileName' has changed for task ':androidApp:minifyReleaseWithR8'
+R8 is a new Android code shrinker. If you experience any issues, please file a bug at
+https://issuetracker.google.com, using 'Shrinker (R8)' as component name.
+Current version is: 9.1.31.
+
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/build/intermediates/generated_proguard_file/release/mergeReleaseGeneratedProguardFiles/proguard.txt', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/main/keepRules', not found
+file or directory '/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/src/release/keepRules', not found
+/Users/elieoko/AndroidStudioProjects/pnsa/androidApp/build/intermediates/javac/release/compileReleaseJavaWithJavac/classes is ignored as it does not exist.
+INFO: /Users/elieoko/AndroidStudioProjects/pnsa/androidApp/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-9.1.1:21:1-22:1: R8: Proguard configuration rule does not match anything: `-keep public class com.google.vending.licensing.ILicensingService`
+INFO: /Users/elieoko/AndroidStudioProjects/pnsa/androidApp/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-9.1.1:22:1-23:1: R8: Proguard configuration rule does not match anything: `-keep public class com.android.vending.licensing.ILicensingService`
+INFO: /Users/elieoko/AndroidStudioProjects/pnsa/androidApp/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-9.1.1:23:1-24:1: R8: Proguard configuration rule does not match anything: `-keep public class com.google.android.vending.licensing.ILicensingService`
+INFO: /Users/elieoko/AndroidStudioProjects/pnsa/androidApp/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-9.1.1:55:1-57:2: R8: Proguard configuration rule does not match anything: `-keepclassmembers class * {
+  @android.webkit.JavascriptInterface <methods>;
+}`
+INFO: /Users/elieoko/AndroidStudioProjects/pnsa/androidApp/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-9.1.1:68:1-70:1: R8: Proguard configuration rule does not match anything: `-keep class android.support.annotation.Keep`
+INFO: /Users/elieoko/AndroidStudioProjects/pnsa/androidApp/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-9.1.1:70:1-52: R8: Proguard configuration rule does not match anything: `-keep @android.support.annotation.Keep class * {
+  *;
+}`
+INFO: /Users/elieoko/AndroidStudioProjects/pnsa/androidApp/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-9.1.1:72:1-74:2: R8: Proguard configuration rule does not match anything: `-keepclasseswithmembers class * {
+  @android.support.annotation.Keep <methods>;
+}`
+INFO: /Users/elieoko/AndroidStudioProjects/pnsa/androidApp/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-9.1.1:76:1-78:2: R8: Proguard configuration rule does not match anything: `-keepclasseswithmembers class * {
+  @android.support.annotation.Keep <fields>;
+}`
+INFO: /Users/elieoko/AndroidStudioProjects/pnsa/androidApp/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-9.1.1:80:1-82:2: R8: Proguard configuration rule does not match anything: `-keepclasseswithmembers class * {
+  @android.support.annotation.Keep <init>(...);
+}`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/b0ede7cd1dc597f7e27f5b7ab7a2f309/transformed/play-services-base-18.5.0/proguard.txt:2:1-4:2: R8: Proguard configuration rule does not match anything: `-keepclassmembers class com.google.android.gms.common.api.internal.BasePendingResult {
+  com.google.android.gms.common.api.internal.BasePendingResult$ReleasableResultGuardian mResultGuardian;
+}`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/0de026870410341ab7101926f1548c2a/transformed/play-services-basement-18.4.0/proguard.txt:43:1-44:1: R8: Proguard configuration rule does not match anything: `-keep @interface android.support.annotation.Keep`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/0de026870410341ab7101926f1548c2a/transformed/play-services-basement-18.4.0/proguard.txt:44:1-45:1: R8: Proguard configuration rule does not match anything: `-keep @androidx.annotation.Keep class *`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/0de026870410341ab7101926f1548c2a/transformed/play-services-basement-18.4.0/proguard.txt:45:1-47:2: R8: Proguard configuration rule does not match anything: `-keepclasseswithmembers class * {
+  @androidx.annotation.Keep <fields>;
+}`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/cc6ef6612d8c62b8472287ff3bfded84/transformed/animation/proguard.txt:5:1-7:2: R8: Proguard configuration rule does not match anything: `-assumenosideeffects class * {
+  static androidx.compose.animation.LookaheadAnimationVisualDebugConfig *(...) return null;
+}`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/cc6ef6612d8c62b8472287ff3bfded84/transformed/animation/proguard.txt:9:1-11:2: R8: Proguard configuration rule does not match anything: `-assumenosideeffects class androidx.compose.animation.LookaheadAnimationVisualDebugHelperKt {
+  public static void LookaheadAnimationVisualDebugging(...);
+}`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/8b0217506d27b4719a0b1aacf0aca817/transformed/lifecycle-viewmodel/proguard.txt:5:1-7:2: R8: Proguard configuration rule does not match anything: `-keepclassmembers,allowrepackaging,allowobfuscation class * extends androidx.lifecycle.AndroidViewModel {
+  <init>(android.app.Application);
+}`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/730f3f65cfa624bdf76b1b980b92f33d/transformed/lifecycle-viewmodel-savedstate/proguard.txt:1:1-3:2: R8: Proguard configuration rule does not match anything: `-keepclassmembers,allowrepackaging,allowobfuscation class * extends androidx.lifecycle.ViewModel {
+  <init>(androidx.lifecycle.SavedStateHandle);
+}`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/730f3f65cfa624bdf76b1b980b92f33d/transformed/lifecycle-viewmodel-savedstate/proguard.txt:5:1-7:2: R8: Proguard configuration rule does not match anything: `-keepclassmembers,allowrepackaging,allowobfuscation class * extends androidx.lifecycle.AndroidViewModel {
+  <init>(android.app.Application,androidx.lifecycle.SavedStateHandle);
+}`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/f9ca162cba68cfd44d81599d4f371a25/transformed/lifecycle-runtime/proguard.txt:10:1-12:2: R8: Proguard configuration rule does not match anything: `-keep class * implements androidx.lifecycle.GeneratedAdapter {
+  <init>(...);
+}`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/f9ca162cba68cfd44d81599d4f371a25/transformed/lifecycle-runtime/proguard.txt:14:1-16:2: R8: Proguard configuration rule does not match anything: `-keepclassmembers class ** {
+  @androidx.lifecycle.OnLifecycleEvent *;
+}`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/2fd45e1ec47dd466dc0129b016a7c4d1/transformed/savedstate-compose/proguard.txt:13:1-18:2: R8: Proguard configuration rule does not match anything: `-if public class androidx.compose.ui.platform.AndroidCompositionLocals_androidKt {
+  public static *** getLocalSavedStateRegistryOwner();
+}
+-keep public class androidx.compose.ui.platform.AndroidCompositionLocals_androidKt {
+  public static *** getLocalSavedStateRegistryOwner();
+}`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/7a94c201f916cead2f53f565de9b3425/transformed/runtime/proguard.txt:13:1-15:2: R8: Proguard configuration rule does not match anything: `-assumenosideeffects public class androidx.compose.runtime.ComposerImpl {
+  <clinit>();
+}`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/1c11cd370cdb83b2a08709f8f6471595/transformed/shrink-rules/lib/META-INF/com.android.tools/r8/kotlinx-serialization-common.pro:10:1-11:1: R8: Proguard configuration rule does not match anything: `-keep,allowshrinking @kotlinx.serialization.internal.NamedCompanion class *`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/1c11cd370cdb83b2a08709f8f6471595/transformed/shrink-rules/lib/META-INF/com.android.tools/r8/kotlinx-serialization-common.pro:11:1-14:2: R8: Proguard configuration rule does not match anything: `-if @kotlinx.serialization.internal.NamedCompanion class *
+-keepclassmembers,allowshrinking class * {
+  static <1> *;
+}`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/580c9e405f4f7b12985f2332744a8c36/transformed/shrink-rules/lib/META-INF/proguard/androidx-annotations.pro:2:1-45: R8: Proguard configuration rule does not match anything: `-keep @androidx.annotation.Keep class * {
+  *;
+}`
+INFO: /Users/elieoko/.gradle/caches/9.5.1/transforms/580c9e405f4f7b12985f2332744a8c36/transformed/shrink-rules/lib/META-INF/proguard/androidx-annotations.pro:12:1-14:2: R8: Proguard configuration rule does not match anything: `-keepclasseswithmembers class * {
+  @androidx.annotation.Keep <init>(...);
+}`
+Stored cache entry for task ':androidApp:minifyReleaseWithR8' with cache key ae90fce5b68231c607b3a90636d328aa
+Resolve mutations for :androidApp:buildReleasePreBundle (Thread[#110,Execution worker Thread 4,5,main]) started.
+Resolve mutations for :androidApp:mergeReleaseComposeMapping (Thread[#112,Execution worker Thread 6,5,main]) started.
+:androidApp:buildReleasePreBundle (Thread[#110,Execution worker Thread 4,5,main]) started.
+:androidApp:mergeReleaseComposeMapping (Thread[#112,Execution worker Thread 6,5,main]) started.
+
+> Task :androidApp:buildReleasePreBundle UP-TO-DATE
+Caching disabled for task ':androidApp:buildReleasePreBundle' because:
+  Caching has been disabled for the task
+Skipping task ':androidApp:buildReleasePreBundle' as it is up-to-date.
+
+> Task :androidApp:mergeReleaseComposeMapping UP-TO-DATE
+Build cache key for task ':androidApp:mergeReleaseComposeMapping' is 889020da9b2cfc6cd879f64912fd48e8
+Skipping task ':androidApp:mergeReleaseComposeMapping' as it is up-to-date.
+Resolve mutations for :androidApp:compileReleaseArtProfile (Thread[#112,Execution worker Thread 6,5,main]) started.
+:androidApp:compileReleaseArtProfile (Thread[#112,Execution worker Thread 6,5,main]) started.
+
+> Task :androidApp:compileReleaseArtProfile UP-TO-DATE
+Build cache key for task ':androidApp:compileReleaseArtProfile' is 95fadb2a82958ab15cf79f618391551f
+Skipping task ':androidApp:compileReleaseArtProfile' as it is up-to-date.
+Resolve mutations for :androidApp:packageReleaseBundle (Thread[#112,Execution worker Thread 6,5,main]) started.
+:androidApp:packageReleaseBundle (Thread[#112,Execution worker Thread 6,5,main]) started.
+
+> Task :androidApp:packageReleaseBundle UP-TO-DATE
+Caching disabled for task ':androidApp:packageReleaseBundle' because:
+  Caching has been disabled for the task
+Skipping task ':androidApp:packageReleaseBundle' as it is up-to-date.
+Resolve mutations for :androidApp:signReleaseBundle (Thread[#112,Execution worker Thread 6,5,main]) started.
+:androidApp:signReleaseBundle (Thread[#112,Execution worker Thread 6,5,main]) started.
+
+> Task :androidApp:signReleaseBundle
+Caching disabled for task ':androidApp:signReleaseBundle' because:
+  Caching has been disabled for the task
+Task ':androidApp:signReleaseBundle' is not up-to-date because:
+  Input property 'signingConfigData.signingConfigData' has been removed for task ':androidApp:signReleaseBundle'
+  Input property 'signingConfigData.signingConfigData.keyAlias' has been removed for task ':androidApp:signReleaseBundle'
+  Input property 'signingConfigData.signingConfigData.keyPasswordHash' has been removed for task ':androidApp:signReleaseBundle'
+  and more...
+Resolve mutations for :androidApp:produceReleaseBundleIdeListingFile (Thread[#112,Execution worker Thread 6,5,main]) started.
+Resolve mutations for :androidApp:bundleRelease (Thread[#110,Execution worker Thread 4,5,main]) started.
+:androidApp:bundleRelease (Thread[#110,Execution worker Thread 4,5,main]) started.
+:androidApp:produceReleaseBundleIdeListingFile (Thread[#112,Execution worker Thread 6,5,main]) started.
+
+> Task :androidApp:bundleRelease
+Skipping task ':androidApp:bundleRelease' as it has no actions.
+
+> Task :androidApp:produceReleaseBundleIdeListingFile
+Caching disabled for task ':androidApp:produceReleaseBundleIdeListingFile' because:
+  Fast task
+Task ':androidApp:produceReleaseBundleIdeListingFile' is not up-to-date because:
+  Input property 'finalBundleFile' file /Users/elieoko/AndroidStudioProjects/pnsa/androidApp/build/outputs/bundle/release/androidApp-release.aab has changed.
+Resolve mutations for :androidApp:createReleaseBundleListingFileRedirect (Thread[#112,Execution worker Thread 6,5,main]) started.
+:androidApp:createReleaseBundleListingFileRedirect (Thread[#112,Execution worker Thread 6,5,main]) started.
+
+> Task :androidApp:createReleaseBundleListingFileRedirect
+Caching disabled for task ':androidApp:createReleaseBundleListingFileRedirect' because:
+  Caching has been disabled for the task
+Task ':androidApp:createReleaseBundleListingFileRedirect' is not up-to-date because:
+  Input property 'listingFile' file /Users/elieoko/AndroidStudioProjects/pnsa/androidApp/build/intermediates/bundle_ide_model/release/produceReleaseBundleIdeListingFile/output-metadata.json has changed.
+AAPT2 aapt2-9.1.1-14792394-osx Daemon #0: shutdown
+Build 11667c92-858f-457a-b4f9-ae8a7282e755 is closed
+
+See the complete report at file:///Users/elieoko/AndroidStudioProjects/pnsa/build/reports/configuration-cache/7rkqvtq3xi9f33j1e79jfzmim/7o076sk9e3qwag9a3b3crxzlb/configuration-cache-report.html
+
+BUILD SUCCESSFUL in 39s
+80 actionable tasks: 10 executed, 70 up-to-date
+Watched directory hierarchies: [/Users/elieoko/AndroidStudioProjects/pnsa]
+Configuration cache entry stored.
+Configuration Cache (/Users/elieoko/AndroidStudioProjects/pnsa/.gradle/configuration-cache) [subdir: /Users/elieoko/AndroidStudioProjects/pnsa/.gradle/configuration-cache/c800f4a6-8d41-4232-a187-4822635a7e43] cleanup deleted 9 files/directories.
