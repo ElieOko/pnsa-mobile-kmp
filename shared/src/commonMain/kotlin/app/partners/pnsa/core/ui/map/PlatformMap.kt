@@ -23,6 +23,7 @@ expect fun PlatformStructureMap(
     followUser: Boolean = true,
     onFollowInterrupted: () -> Unit = {},
     mapStyle: MapViewStyle = MapViewStyle.Standard,
+    expanded: Boolean = false,
 )
 
 expect fun usesGoogleMaps(): Boolean

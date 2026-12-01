@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
@@ -48,6 +49,7 @@ import app.partners.pnsa.core.di.LocalAppGraph
 import app.partners.pnsa.core.ui.components.AvatarCircle
 import app.partners.pnsa.core.ui.components.PnsaScaffold
 import app.partners.pnsa.core.ui.components.quietClick
+import app.partners.pnsa.core.ui.navigation.AppDestination
 import app.partners.pnsa.core.ui.navigation.AppNavigator
 import app.partners.pnsa.core.ui.navigation.MainTab
 import app.partners.pnsa.core.ui.theme.RepereCoral
@@ -87,11 +89,25 @@ fun HomeScreen(navigator: AppNavigator) {
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    RepereWordmark()
-                    AvatarCircle(
-                        initials = user?.initials?.takeIf { it.isNotBlank() && it != "?" } ?: "RJ",
-                        color = ReperePurple,
+                    RepereWordmark(
+                        modifier = Modifier.quietClick { navigator.push(AppDestination.About) },
                     )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Surface(
+                            modifier = Modifier.size(38.dp).quietClick { navigator.push(AppDestination.About) },
+                            shape = CircleShape,
+                            color = RepereLavender,
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(Icons.Default.Info, contentDescription = "À propos", tint = ReperePurple)
+                            }
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        AvatarCircle(
+                            initials = user?.initials?.takeIf { it.isNotBlank() && it != "?" } ?: "RJ",
+                            color = ReperePurple,
+                        )
+                    }
                 }
             }
             item {
@@ -183,6 +199,18 @@ fun HomeScreen(navigator: AppNavigator) {
                         )
                     }
                 }
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    "À propos de Repères Jeunes",
+                    color = ReperePurple,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 14.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .quietClick { navigator.push(AppDestination.About) }
+                        .padding(vertical = 8.dp),
+                )
                 Spacer(Modifier.height(12.dp))
             }
         }
@@ -190,8 +218,8 @@ fun HomeScreen(navigator: AppNavigator) {
 }
 
 @Composable
-fun RepereWordmark() {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+fun RepereWordmark(modifier: Modifier = Modifier) {
+    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         Image(
             painter = painterResource(Res.drawable.logo_reperes_jeunes),
             contentDescription = "Repères Jeunes",

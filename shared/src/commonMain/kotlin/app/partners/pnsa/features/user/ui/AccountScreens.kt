@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Help
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LocationCity
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Person
@@ -100,6 +101,7 @@ fun MoreMenuScreen(navigator: AppNavigator) {
             }
             ShortcutTile("Orientations", "Mes références", Icons.Default.Place, { navigator.push(AppDestination.Orientations) })
             ShortcutTile("Aide", "FAQ, contact, limites", Icons.Default.Help, { navigator.push(AppDestination.Help) })
+            ShortcutTile("À propos", "Partenaires et présentation", Icons.Default.Info, { navigator.push(AppDestination.About) })
             StatusBanner("Ce service informe et oriente. Il ne remplace pas une consultation ni une urgence médicale.")
         }
     }
@@ -515,7 +517,7 @@ fun ProfileEditScreen(onBack: () -> Unit) {
 }
 
 @Composable
-fun HelpScreen(onBack: () -> Unit) {
+fun HelpScreen(onBack: () -> Unit, navigator: AppNavigator? = null) {
     val graph = LocalAppGraph.current
     var faqs by remember { mutableStateOf<List<Faq>>(emptyList()) }
 
@@ -541,6 +543,15 @@ fun HelpScreen(onBack: () -> Unit) {
                     "Cherche une structure sur la carte, échange directement avec une structure dans les discussions, et crée une orientation si besoin.",
                     color = PnsaMuted,
                 )
+            }
+            if (navigator != null) {
+                item {
+                    PnsaCard(onClick = { navigator.push(AppDestination.About) }) {
+                        Text("À propos de Repères Jeunes", fontWeight = FontWeight.Bold, color = PnsaInk)
+                        Spacer(Modifier.height(4.dp))
+                        Text("Présentation de l’application et partenaires.", color = PnsaMuted)
+                    }
+                }
             }
             item {
                 PnsaCard {

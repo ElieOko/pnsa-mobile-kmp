@@ -104,6 +104,14 @@ class UiPreferencesTest {
         assertEquals(true, live.navigateBack())
         assertEquals(MainTab.Home, live.tab)
         assertEquals(false, live.navigateBack())
+
+        val aboutNav = AppNavigator(AppDestination.Home)
+        aboutNav.push(AppDestination.About)
+        assertEquals(MainTab.Home, aboutNav.tab)
+        assertEquals(AppDestination.About, aboutNav.current)
+        assertEquals("À propos", aboutNav.title())
+        assertEquals(true, aboutNav.navigateBack())
+        assertEquals(AppDestination.Home, aboutNav.current)
     }
 
     @Test

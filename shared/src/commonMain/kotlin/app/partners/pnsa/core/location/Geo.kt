@@ -35,6 +35,48 @@ fun shouldRefreshRoute(previous: LatLngPoint?, next: LatLngPoint, minMeters: Dou
     return haversineMeters(previous, next) >= minMeters
 }
 
+fun mergeEncodedPolylines(encoded: List<String>): List<LatLngPoint> {
+    val points = ArrayList<LatLngPoint>()
+    encoded.forEach { polyline ->
+        val decoded = decodePolyline(polyline)
+        if (decoded.isEmpty()) return@forEach
+        if (points.isNotEmpty() && points.last() == decoded.first()) {
+            points.addAll(decoded.drop(1))
+        } else {
+            points.addAll(decoded)
+        }
+    }
+    return points
+}
+
+fun roadFollowingPoints(stepPolylines: List<String>, overviewPolyline: String?): List<LatLngPoint> {
+    val fromSteps = mergeEncodedPolylines(stepPolylines.filter { it.isNotBlank() })
+    if (fromSteps.size >= 3) return fromSteps
+    val overview = overviewPolyline?.takeIf { it.isNotBlank() }?.let(::decodePolyline).orEmpty()
+    return if (overview.size >= 3) overview else emptyList()
+}
+
+fun formatRouteMeters(meters: Double): String {
+    return if (meters >= 1000) {
+        val km = (kotlin.math.round(meters / 100.0) / 10.0)
+        "$km km"
+    } else {
+        "${meters.toInt()} m"
+    }
+}
+
+fun formatRouteSeconds(seconds: Double): String {
+    val total = seconds.toInt().coerceAtLeast(0)
+    val hours = total / 3600
+    val minutes = (total % 3600) / 60
+    return when {
+        hours > 0 && minutes > 0 -> "${hours} h ${minutes} min"
+        hours > 0 -> "${hours} h"
+        minutes > 0 -> "${minutes} min"
+        else -> "1 min"
+    }
+}
+
 fun decodePolyline(encoded: String): List<LatLngPoint> {
     val points = ArrayList<LatLngPoint>()
     var index = 0
