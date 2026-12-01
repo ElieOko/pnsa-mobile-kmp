@@ -63,6 +63,16 @@ actual fun rememberLocationGranted(): Boolean {
     return granted
 }
 
+actual fun requestLocationPrompt() {
+    if (locationRequestStarted) return
+    val manager = CLLocationManager()
+    val status = manager.authorizationStatus
+    if (status == kCLAuthorizationStatusNotDetermined) {
+        locationRequestStarted = true
+        manager.requestWhenInUseAuthorization()
+    }
+}
+
 @OptIn(ExperimentalForeignApi::class)
 actual fun locationUpdates(): Flow<LatLngPoint> = callbackFlow {
     val manager = CLLocationManager()

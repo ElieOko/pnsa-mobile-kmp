@@ -13,3 +13,10 @@ actual fun SystemBackHandler(
 actual fun exitApplication() {
     exitProcess(0)
 }
+
+@Composable
+actual fun ObserveAppLifecycle(
+    onBackground: () -> Unit,
+    onFinishing: () -> Unit,
+) {
+}

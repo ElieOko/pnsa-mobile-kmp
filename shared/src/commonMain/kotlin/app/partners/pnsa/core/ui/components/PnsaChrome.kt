@@ -37,6 +37,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -53,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.partners.pnsa.core.ui.navigation.AppDestination
 import app.partners.pnsa.core.ui.navigation.MainTab
+import app.partners.pnsa.core.ui.theme.LocalKeepAliveVisible
 import app.partners.pnsa.core.ui.theme.PnsaGreenDeep
 import app.partners.pnsa.core.ui.theme.PnsaInk
 import app.partners.pnsa.core.ui.theme.RepereLavender
@@ -245,15 +247,19 @@ fun KeepAlivePane(
     visible: Boolean,
     content: @Composable () -> Unit,
 ) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .fillMaxHeight()
-            .graphicsLayer {
-                alpha = if (visible) 1f else 0f
-                translationX = if (visible) 0f else 4000f
-            },
-    ) {
-        content()
+    val parentVisible = LocalKeepAliveVisible.current
+    val shown = parentVisible && visible
+    CompositionLocalProvider(LocalKeepAliveVisible provides shown) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight()
+                .graphicsLayer {
+                    alpha = if (shown) 1f else 0f
+                    translationX = if (shown) 0f else 4000f
+                },
+        ) {
+            content()
+        }
     }
 }

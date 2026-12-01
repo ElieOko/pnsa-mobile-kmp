@@ -1,20 +1,33 @@
 package app.partners.pnsa.core.location
 
 import android.Manifest
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.location.LocationManager
+import android.net.Uri
 import android.os.Looper
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.core.location.LocationManagerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.core.content.ContextCompat
 import app.partners.pnsa.AndroidAppContext
 import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
@@ -30,50 +43,176 @@ private val locationPermissions = arrayOf(
     Manifest.permission.ACCESS_COARSE_LOCATION,
 )
 
-private val locationGrantedState = mutableStateOf(hasLocationPermission())
-private var locationRequestStarted = false
+private val locationGrantedState = mutableStateOf(false)
+private val locationPromptVisible = mutableStateOf(false)
+private var locationSystemRequestStarted = false
+private var locationPromptHost: Any? = null
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
+private fun Context.hasLocationPermission(): Boolean =
+    locationPermissions.any { permission ->
+        ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
+    }
+
+private fun Context.isGpsEnabled(): Boolean {
+    val manager = getSystemService(Context.LOCATION_SERVICE) as? LocationManager ?: return false
+    return LocationManagerCompat.isLocationEnabled(manager)
+}
+
+private fun Context.startSettingsIntent(intent: Intent) {
+    val activity = findActivity()
+    if (activity == null) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    (activity ?: this).startActivity(intent)
+}
+
+private fun Context.openAppPermissionSettings() {
+    val permissionIntents = listOf(
+        Intent("android.intent.action.MANAGE_APP_PERMISSION").apply {
+            putExtra("android.intent.extra.PERMISSION_NAME", Manifest.permission.ACCESS_FINE_LOCATION)
+            putExtra("android.intent.extra.PACKAGE_NAME", packageName)
+        },
+        Intent("android.intent.action.MANAGE_APP_PERMISSIONS").apply {
+            putExtra("android.intent.extra.PACKAGE_NAME", packageName)
+        },
+        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+            data = Uri.fromParts("package", packageName, null)
+        },
+    )
+    for (intent in permissionIntents) {
+        val launched = runCatching {
+            if (intent.resolveActivity(packageManager) == null) return@runCatching false
+            startSettingsIntent(intent)
+            true
+        }.getOrDefault(false)
+        if (launched) return
+    }
+}
+
+private fun Context.openDeviceLocationSettings() {
+    startSettingsIntent(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+}
+
+actual fun requestLocationPrompt() {
+    val context = if (AndroidAppContext.isBound) AndroidAppContext.application else return
+    refreshLocationAccess(context, awaitingSystem = false)
+}
 
 private fun hasLocationPermission(): Boolean {
     if (!AndroidAppContext.isBound) return false
-    val context = AndroidAppContext.application
-    return locationPermissions.any { permission ->
-        ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
-    }
+    return AndroidAppContext.application.hasLocationPermission()
 }
 
 @Composable
 actual fun rememberLocationGranted(): Boolean {
     val context = LocalContext.current
+    val activity = context.findActivity()
     val granted by locationGrantedState
+    val showPrompt by locationPromptVisible
+    val host = remember { Any() }
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
     ) {
-        locationGrantedState.value = locationPermissions.any { permission ->
-            ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
-        }
+        locationSystemRequestStarted = false
+        refreshLocationAccess(context, awaitingSystem = false)
     }
-    val lifecycleOwner = LocalLifecycleOwner.current
-    fun allowedNow(): Boolean = locationPermissions.any { permission ->
-        ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
+
+    fun refresh(awaitingSystem: Boolean = locationSystemRequestStarted) {
+        refreshLocationAccess(context, awaitingSystem)
     }
-    fun requestIfNeeded(allowed: Boolean) {
-        val wasGranted = locationGrantedState.value
-        locationGrantedState.value = allowed
-        if (!allowed && wasGranted) locationRequestStarted = false
-        if (!allowed && !locationRequestStarted) {
-            locationRequestStarted = true
+
+    LaunchedEffect(Unit) {
+        val permitted = context.hasLocationPermission()
+        val gpsOn = context.isGpsEnabled()
+        if (permitted && gpsOn) {
+            locationGrantedState.value = true
+            locationPromptVisible.value = false
+        } else if (!permitted && !locationSystemRequestStarted) {
+            locationSystemRequestStarted = true
             launcher.launch(locationPermissions)
+        } else {
+            refresh(awaitingSystem = false)
         }
     }
-    LaunchedEffect(Unit) { requestIfNeeded(allowedNow()) }
-    DisposableEffect(lifecycleOwner) {
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, activity) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) requestIfNeeded(allowedNow())
+            if (event == Lifecycle.Event.ON_RESUME) {
+                refresh(awaitingSystem = locationSystemRequestStarted)
+            }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
+
+    if (showPrompt && (locationPromptHost == null || locationPromptHost == host)) {
+        locationPromptHost = host
+        val needsPermission = !context.hasLocationPermission()
+        val needsGps = !context.isGpsEnabled()
+        AlertDialog(
+            onDismissRequest = { locationPromptVisible.value = false },
+            title = { Text("Activer la localisation") },
+            text = {
+                Text(
+                    if (needsPermission) {
+                        "Repères Jeunes a besoin de ta position pour afficher les services près de toi et proposer un itinéraire. Autorise la localisation pour cette application."
+                    } else {
+                        "La localisation de l’appareil est désactivée. Active-la pour voir les services autour de toi."
+                    },
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        locationPromptVisible.value = false
+                        when {
+                            needsPermission && activity != null &&
+                                locationPermissions.any { ActivityCompat.shouldShowRequestPermissionRationale(activity, it) } -> {
+                                locationSystemRequestStarted = true
+                                launcher.launch(locationPermissions)
+                            }
+                            needsPermission -> context.openAppPermissionSettings()
+                            needsGps -> context.openDeviceLocationSettings()
+                        }
+                    },
+                ) {
+                    Text(if (needsPermission) "Autoriser" else "Activer")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { locationPromptVisible.value = false }) {
+                    Text("Plus tard")
+                }
+            },
+        )
+    }
+    DisposableEffect(host) {
+        onDispose {
+            if (locationPromptHost === host) locationPromptHost = null
+        }
+    }
     return granted
+}
+
+private fun refreshLocationAccess(
+    context: Context,
+    awaitingSystem: Boolean,
+) {
+    val permitted = context.hasLocationPermission()
+    val gpsOn = context.isGpsEnabled()
+    locationGrantedState.value = permitted && gpsOn
+    if (permitted && gpsOn) {
+        locationPromptVisible.value = false
+        return
+    }
+    if (!awaitingSystem) {
+        locationPromptVisible.value = true
+    }
 }
 
 actual fun locationUpdates(): Flow<LatLngPoint> = callbackFlow {

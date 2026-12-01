@@ -115,6 +115,24 @@ class UiPreferencesTest {
     }
 
     @Test
+    fun sessionRestoreKeepsPageUntilCleanExit() {
+        val prefs = UiPreferences(MemoryStore())
+        val nav = AppNavigator(AppDestination.Home)
+        nav.push(AppDestination.StructureDetail(9))
+        nav.saveTo(prefs)
+        prefs.sessionRestorable = true
+        val restored = AppNavigator(AppDestination.Home)
+        restored.restoreFrom(prefs)
+        assertEquals(AppDestination.StructureDetail(9), restored.current)
+        prefs.clearNavigationSession()
+        assertEquals(false, prefs.sessionRestorable)
+        assertEquals(null, prefs.navStacksJson)
+        restored.resetToHome()
+        assertEquals(AppDestination.Home, restored.current)
+        assertEquals(MainTab.Home, restored.tab)
+    }
+
+    @Test
     fun chatMessagingDoesNotAutoReplyAndPersistsAcrossRestarts() {
         val store = MemoryStore()
         val repo = app.partners.pnsa.features.structure.data.StructureMessagingRepository(store)

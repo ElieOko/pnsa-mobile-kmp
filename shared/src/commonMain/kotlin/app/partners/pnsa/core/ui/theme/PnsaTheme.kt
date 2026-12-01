@@ -119,6 +119,7 @@ private val PnsaShapes = Shapes(
 
 val LocalEmbeddedChrome = compositionLocalOf { false }
 val LocalTabActive = compositionLocalOf { true }
+val LocalKeepAliveVisible = compositionLocalOf { true }
 
 @Composable
 fun PnsaTheme(

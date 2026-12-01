@@ -95,6 +95,17 @@ class AppNavigator(
         runCatching { AppJson.encodeToString(rawMap) }.onSuccess { prefs.navStacksJson = it }
     }
 
+    fun resetToHome() {
+        MainTab.entries.forEach { t ->
+            val stack = tabStacks.getValue(t)
+            stack.clear()
+            stack += rootFor(t)
+        }
+        tabHistory.clear()
+        tab = MainTab.Home
+        onStateChanged?.invoke()
+    }
+
     fun restoreFrom(prefs: UiPreferences) {
         val savedTab = MainTab.entries.firstOrNull { it.name == prefs.navTab } ?: MainTab.Home
         val rawJson = prefs.navStacksJson.orEmpty()

@@ -38,6 +38,7 @@ import app.partners.pnsa.core.ui.navigation.AppNavigator
 import app.partners.pnsa.core.ui.navigation.MainTab
 import app.partners.pnsa.core.ui.navigation.SystemBackHandler
 import app.partners.pnsa.core.location.rememberLocationGranted
+import app.partners.pnsa.core.ui.navigation.ObserveAppLifecycle
 import app.partners.pnsa.core.ui.navigation.exitApplication
 import app.partners.pnsa.core.ui.theme.LocalEmbeddedChrome
 import app.partners.pnsa.core.ui.theme.LocalTabActive
@@ -83,7 +84,9 @@ private fun PnsaRoot() {
             onStateChanged = { navRef?.saveTo(graph.prefs) },
         ).also { nav ->
             navRef = nav
-            nav.restoreFrom(graph.prefs)
+            if (graph.prefs.sessionRestorable) {
+                nav.restoreFrom(graph.prefs)
+            }
         }
     }
     val visited = remember { mutableStateListOf(navigator.tab) }
@@ -113,17 +116,32 @@ private fun PnsaRoot() {
         }
     }
 
+    fun persistSession() {
+        navigator.saveTo(graph.prefs)
+        graph.prefs.sessionRestorable = true
+    }
+
+    fun discardSession() {
+        graph.prefs.clearNavigationSession()
+        navigator.resetToHome()
+    }
+
     fun handleBackPress() {
         val navigated = navigator.navigateBack()
         if (navigated) {
             exitPending = false
         } else if (exitPending) {
-            navigator.saveTo(graph.prefs)
+            discardSession()
             exitApplication()
         } else {
             exitPending = true
         }
     }
+
+    ObserveAppLifecycle(
+        onBackground = { persistSession() },
+        onFinishing = { discardSession() },
+    )
 
     SystemBackHandler(enabled = true) {
         handleBackPress()
@@ -196,12 +214,16 @@ private fun PnsaRoot() {
 @Composable
 private fun ExplorerTab(navigator: AppNavigator, onBack: () -> Unit) {
     val dest = navigator.currentFor(MainTab.Explorer)
+    var lastDetailId by remember { mutableStateOf<Long?>(null) }
+    if (dest is AppDestination.StructureDetail) lastDetailId = dest.id
     Box(Modifier.fillMaxSize()) {
         KeepAlivePane(visible = dest == AppDestination.Structures) {
             StructureListScreen(navigator)
         }
-        if (dest is AppDestination.StructureDetail) {
-            StructureDetailScreen(dest.id, navigator, onBack = onBack)
+        lastDetailId?.let { detailId ->
+            KeepAlivePane(visible = dest is AppDestination.StructureDetail) {
+                StructureDetailScreen(detailId, navigator, onBack = onBack)
+            }
         }
     }
 }
@@ -212,27 +234,39 @@ private fun SignedInFlow(navigator: AppNavigator, tab: MainTab, onBack: () -> Un
         ExplorerTab(navigator, onBack)
         return
     }
-    when (val dest = navigator.currentFor(tab)) {
-        AppDestination.Home -> HomeScreen(navigator)
-        AppDestination.Favorites -> FavoritesScreen(navigator)
-        AppDestination.Structures -> StructureListScreen(navigator)
-        is AppDestination.StructureDetail -> StructureDetailScreen(dest.id, navigator, onBack = onBack)
-        AppDestination.Messages -> StructureConversationsScreen(navigator)
-        is AppDestination.StructureChat -> StructureChatScreen(dest.structureId, onBack = onBack)
-        AppDestination.Advice -> AdviceListScreen(navigator)
-        is AppDestination.AdviceChat -> AdviceChatScreen(dest.id, onBack = onBack)
-        AppDestination.Orientations -> OrientationListScreen(navigator)
-        is AppDestination.OrientationDetail -> OrientationDetailScreen(dest.id, onBack = onBack)
-        is AppDestination.OrientationCreate -> OrientationCreateScreen(dest.structureId, navigator, onBack = onBack)
-        AppDestination.Learn -> ContentListScreen(navigator)
-        is AppDestination.ContentDetail -> ContentDetailScreen(dest.id, onBack = onBack)
-        AppDestination.Profile, AppDestination.ProfileEdit, AppDestination.More -> HomeScreen(navigator)
-        AppDestination.Help, AppDestination.PublicHelp -> HelpScreen(onBack = onBack, navigator = navigator)
-        AppDestination.About -> AboutScreen(onBack = onBack)
-        AppDestination.PublicLegal -> LegalScreen(onBack = onBack)
-        AppDestination.Welcome,
-        AppDestination.Login,
-        AppDestination.Register,
-        -> HomeScreen(navigator)
+    val dest = navigator.currentFor(tab)
+    Box(Modifier.fillMaxSize()) {
+        if (tab == MainTab.Home) {
+            KeepAlivePane(visible = dest == AppDestination.Home) {
+                HomeScreen(navigator)
+            }
+        }
+        if (tab == MainTab.Favorites) {
+            KeepAlivePane(visible = dest == AppDestination.Favorites) {
+                FavoritesScreen(navigator)
+            }
+        }
+        when (dest) {
+            AppDestination.Home, AppDestination.Favorites -> Unit
+            AppDestination.Structures -> StructureListScreen(navigator)
+            is AppDestination.StructureDetail -> StructureDetailScreen(dest.id, navigator, onBack = onBack)
+            AppDestination.Messages -> StructureConversationsScreen(navigator)
+            is AppDestination.StructureChat -> StructureChatScreen(dest.structureId, onBack = onBack)
+            AppDestination.Advice -> AdviceListScreen(navigator)
+            is AppDestination.AdviceChat -> AdviceChatScreen(dest.id, onBack = onBack)
+            AppDestination.Orientations -> OrientationListScreen(navigator)
+            is AppDestination.OrientationDetail -> OrientationDetailScreen(dest.id, onBack = onBack)
+            is AppDestination.OrientationCreate -> OrientationCreateScreen(dest.structureId, navigator, onBack = onBack)
+            AppDestination.Learn -> ContentListScreen(navigator)
+            is AppDestination.ContentDetail -> ContentDetailScreen(dest.id, onBack = onBack)
+            AppDestination.Profile, AppDestination.ProfileEdit, AppDestination.More -> Unit
+            AppDestination.Help, AppDestination.PublicHelp -> HelpScreen(onBack = onBack, navigator = navigator)
+            AppDestination.About -> AboutScreen(onBack = onBack)
+            AppDestination.PublicLegal -> LegalScreen(onBack = onBack)
+            AppDestination.Welcome,
+            AppDestination.Login,
+            AppDestination.Register,
+            -> Unit
+        }
     }
 }

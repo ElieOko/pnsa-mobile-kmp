@@ -83,4 +83,8 @@ actual fun rememberLocationGranted(): Boolean {
     return granted
 }
 
+actual fun requestLocationPrompt() {
+    locationPromptHandled.value = false
+}
+
 actual fun locationUpdates(): Flow<LatLngPoint> = emptyFlow()
