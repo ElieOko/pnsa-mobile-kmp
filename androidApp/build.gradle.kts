@@ -27,8 +27,8 @@ android {
         applicationId = "app.partners.pnsa"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 4
+        versionName = "1.2"
     }
     packaging {
         resources {
@@ -37,11 +37,15 @@ android {
     }
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isShrinkResources = true
+            isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            ndk {
+                debugSymbolLevel = "FULL"
+            }
         }
     }
     compileOptions {
@@ -52,3 +56,23 @@ android {
         compose = true
     }
 }
+
+//tasks.register("verifyNativeSymbols") {
+//    dependsOn("bundleRelease")
+//
+//    doLast {
+//        val symbolsDir = layout.buildDirectory
+//            .dir("outputs/native-debug-symbols/release")
+//            .get()
+//            .asFile
+//
+//        val zipFile = symbolsDir.resolve("native-debug-symbols.zip")
+//
+//        if (zipFile.exists()) {
+//            println("SUCCESS: Native symbols ZIP found: $zipFile")
+//        } else {
+//            println("WARNING: Native symbols ZIP not found.")
+//            println("Directory checked: $symbolsDir")
+//        }
+//    }
+//}
