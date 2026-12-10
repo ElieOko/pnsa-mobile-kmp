@@ -7,6 +7,9 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlin.system.exitProcess
 
 private var currentAndroidActivity: Activity? = null
@@ -49,21 +52,23 @@ actual fun ObserveAppLifecycle(
     onFinishing: () -> Unit,
 ) {
     val context = LocalContext.current
-    val activity = context.findActivity()
-    DisposableEffect(activity) {
-        if (activity == null) return@DisposableEffect onDispose { }
-        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, context) {
+        val activity = context.findActivity()
+        val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                androidx.lifecycle.Lifecycle.Event.ON_STOP -> {
-                    if (activity.isFinishing) onFinishing() else onBackground()
+                Lifecycle.Event.ON_STOP -> {
+                    if (activity?.isFinishing == true) onFinishing() else onBackground()
                 }
-                androidx.lifecycle.Lifecycle.Event.ON_DESTROY -> {
-                    if (activity.isFinishing) onFinishing()
+                Lifecycle.Event.ON_DESTROY -> {
+                    if (activity?.isFinishing == true) onFinishing()
                 }
                 else -> Unit
             }
         }
-        activity.lifecycle.addObserver(observer)
-        onDispose { activity.lifecycle.removeObserver(observer) }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
     }
 }
