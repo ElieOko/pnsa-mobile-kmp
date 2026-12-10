@@ -99,7 +99,14 @@ fun AboutScreen(onBack: () -> Unit) {
             Spacer(Modifier.height(10.dp))
             PartnerLogo(Res.drawable.partner_norway, "Norvège")
             Spacer(Modifier.height(22.dp))
-
+            AboutParagraph(
+                "L’application Repères Jeunes a été développée pour aider les adolescents et les jeunes en République démocratique du Congo à trouver plus facilement des services de santé sexuelle et reproductive adaptés à leurs besoins. Elle vise à faciliter la recherche de structures, la consultation des informations utiles et l’orientation vers les points de services.",
+            )
+            Spacer(Modifier.height(12.dp))
+            AboutParagraph(
+                "L’application est la propriété du Programme national de la santé des adolescents et jeunes (PNSA).",
+            )
+            Spacer(Modifier.height(28.dp))
         }
     }
 }
