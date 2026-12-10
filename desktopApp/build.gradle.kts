@@ -27,6 +27,9 @@ compose.desktop {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "PNSA"
             packageVersion = "1.0.0"
+            macOS {
+                bundleID = "app.partners.pnsa"
+            }
         }
     }
 }
