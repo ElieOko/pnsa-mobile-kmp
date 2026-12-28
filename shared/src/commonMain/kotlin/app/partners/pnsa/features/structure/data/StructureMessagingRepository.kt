@@ -3,6 +3,7 @@ package app.partners.pnsa.features.structure.data
 import app.partners.pnsa.core.audio.VoiceMessageCodec
 import app.partners.pnsa.core.data.KeyValueStore
 import app.partners.pnsa.core.network.AppJson
+import app.partners.pnsa.core.util.currentTimeLabel
 import app.partners.pnsa.features.structure.domain.models.HealthStructure
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
@@ -194,13 +195,12 @@ class StructureMessagingRepository(
         audioDurationSeconds: Int? = null,
     ): StructureChatMessage {
         val id = nextId++
-        val minute = (id % 60).toInt().toString().padStart(2, '0')
         return StructureChatMessage(
             id = id,
             structureId = structureId,
             text = text,
             fromStructure = fromStructure,
-            timeLabel = "14:$minute",
+            timeLabel = currentTimeLabel(),
             read = read,
             audioPath = audioPath,
             audioDurationSeconds = audioDurationSeconds,

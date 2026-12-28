@@ -1,6 +1,7 @@
 package app.partners.pnsa
 
 import app.partners.pnsa.core.config.AppConfig
+import app.partners.pnsa.core.util.currentTimeLabel
 import app.partners.pnsa.features.assistant.data.N8nChatGateway
 import app.partners.pnsa.features.assistant.data.N8nChatReplies
 import app.partners.pnsa.features.assistant.data.N8nChatRepository
@@ -91,5 +92,18 @@ class N8nChatTest {
         assertNotEquals(previousSession, repo.sessionId())
         assertEquals(1, repo.messages().size)
         assertEquals(N8nChatRepository.WELCOME, repo.messages().single().text)
+    }
+
+    @Test
+    fun chatMessagesUseTheCurrentLocalClock() {
+        val label = currentTimeLabel()
+        assertTrue(label.matches(Regex("""\d{2}:\d{2}""")))
+        val store = MemoryStore()
+        val repo = N8nChatRepository(store, FakeN8nChatGateway())
+        repo.appendUserMessage("Première")
+        repo.appendUserMessage("Deuxième")
+        val times = repo.messages().takeLast(2).map { it.timeLabel }
+        assertTrue(times.all { it.matches(Regex("""\d{2}:\d{2}""")) })
+        assertEquals(times[0], times[1])
     }
 }
