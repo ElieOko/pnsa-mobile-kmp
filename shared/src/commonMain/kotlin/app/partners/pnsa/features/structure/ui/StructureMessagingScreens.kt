@@ -57,12 +57,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import app.partners.pnsa.core.di.LocalAppGraph
+import app.partners.pnsa.core.ui.components.ChatConversationBackdrop
 import app.partners.pnsa.core.ui.components.EmptyState
 import app.partners.pnsa.core.ui.components.PnsaScaffold
 import app.partners.pnsa.core.ui.components.quietClick
 import app.partners.pnsa.core.ui.navigation.AppDestination
 import app.partners.pnsa.core.ui.navigation.AppNavigator
-import app.partners.pnsa.core.ui.theme.PnsaChatCanvas
 import app.partners.pnsa.core.ui.theme.PnsaGreenSoft
 import app.partners.pnsa.core.ui.theme.PnsaInk
 import app.partners.pnsa.core.ui.theme.PnsaMuted
@@ -327,10 +327,9 @@ fun StructureChatScreen(structureId: Long, onBack: () -> Unit) {
             .ifEmpty { "ST" }
     }
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(PnsaChatCanvas)
             .windowInsetsPadding(
                 WindowInsets.ime
                     .union(WindowInsets.navigationBars)
@@ -338,6 +337,8 @@ fun StructureChatScreen(structureId: Long, onBack: () -> Unit) {
             )
             .clipToBounds(),
     ) {
+        ChatConversationBackdrop()
+        Column(Modifier.fillMaxSize()) {
         // Constant topbar header of the discussion (never scrolls or moves with keyboard)
         Surface(
             color = Color.White,
@@ -403,6 +404,7 @@ fun StructureChatScreen(structureId: Long, onBack: () -> Unit) {
                 )
             },
         )
+        }
     }
 }
 

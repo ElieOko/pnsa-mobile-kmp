@@ -82,6 +82,7 @@ import app.partners.pnsa.core.audio.formatVoiceTimer
 import app.partners.pnsa.core.audio.rememberEnsureAudioPermission
 import app.partners.pnsa.core.config.AppConfig
 import app.partners.pnsa.core.di.LocalAppGraph
+import app.partners.pnsa.core.ui.components.ChatConversationBackdrop
 import app.partners.pnsa.core.ui.components.EmptyState
 import app.partners.pnsa.core.ui.components.LoadingState
 import app.partners.pnsa.core.ui.components.PageBackdrop
@@ -90,14 +91,20 @@ import app.partners.pnsa.core.ui.components.StatusBanner
 import app.partners.pnsa.core.ui.components.quietClick
 import app.partners.pnsa.core.ui.navigation.AppDestination
 import app.partners.pnsa.core.ui.navigation.AppNavigator
-import app.partners.pnsa.core.ui.theme.PnsaChatCanvas
-import app.partners.pnsa.core.ui.theme.PnsaGreenBubbleSent
 import app.partners.pnsa.core.ui.theme.PnsaGreenSoft
 import app.partners.pnsa.core.ui.theme.PnsaInk
 import app.partners.pnsa.core.ui.theme.PnsaMuted
 import app.partners.pnsa.core.ui.theme.PnsaPink
+import app.partners.pnsa.core.ui.theme.RepereCoral
+import app.partners.pnsa.core.ui.theme.RepereInk
+import app.partners.pnsa.core.ui.theme.RepereLavender
+import app.partners.pnsa.core.ui.theme.RepereLilac
+import app.partners.pnsa.core.ui.theme.RepereMuted
+import app.partners.pnsa.core.ui.theme.ReperePurple
+import app.partners.pnsa.core.ui.theme.ReperePurpleDeep
 import app.partners.pnsa.core.ui.theme.bagdeColor
 import app.partners.pnsa.core.ui.theme.wsColor
+import app.partners.pnsa.core.util.currentTimeLabel
 import app.partners.pnsa.core.util.excerpt
 import app.partners.pnsa.core.util.formatIsoDate
 import app.partners.pnsa.features.forum.domain.models.Categorie
@@ -278,10 +285,10 @@ fun ChatMessageBubble(
                 .clip(shape)
                 .clipToBounds(),
             shape = shape,
-            color = if (isSentByMe) PnsaGreenBubbleSent else Color.White,
+            color = if (isSentByMe) ReperePurple else Color.White,
             border = BorderStroke(
                 width = 1.dp,
-                color = if (isSentByMe) bagdeColor.copy(alpha = 0.28f) else Color(0xFFE2ECE3),
+                color = if (isSentByMe) ReperePurpleDeep else RepereLilac,
             ),
             shadowElevation = 1.dp,
         ) {
@@ -295,18 +302,18 @@ fun ChatMessageBubble(
                         text = senderName,
                         fontWeight = FontWeight.Bold,
                         fontSize = 12.sp,
-                        color = bagdeColor,
+                        color = ReperePurple,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Spacer(Modifier.height(2.dp))
                 }
                 if (voicePayload != null) {
-                    VoiceNotePlayerRow(payload = voicePayload)
+                    VoiceNotePlayerRow(payload = voicePayload, onDark = isSentByMe)
                 } else {
                     Text(
                         text = messageText,
-                        color = PnsaInk,
+                        color = if (isSentByMe) Color.White else RepereInk,
                         fontSize = 14.sp,
                     )
                 }
@@ -318,14 +325,14 @@ fun ChatMessageBubble(
                 ) {
                     Text(
                         text = timeText,
-                        color = Color.Black.copy(alpha = 0.45f),
+                        color = if (isSentByMe) Color.White.copy(alpha = 0.78f) else RepereMuted,
                         fontSize = 10.sp,
                     )
                     if (isSentByMe) {
                         Icon(
                             imageVector = if (statusRead == true) Icons.Default.DoneAll else Icons.Default.Check,
                             contentDescription = null,
-                            tint = if (statusRead == true) bagdeColor else Color.Black.copy(alpha = 0.45f),
+                            tint = if (statusRead == true) RepereCoral else Color.White.copy(alpha = 0.7f),
                             modifier = Modifier.size(14.dp),
                         )
                     }
@@ -338,6 +345,7 @@ fun ChatMessageBubble(
 @Composable
 private fun VoiceNotePlayerRow(
     payload: VoicePayload,
+    onDark: Boolean = false,
 ) {
     val player = remember { PlatformVoicePlayer() }
     val totalMs = remember(payload.durationSeconds) {
@@ -373,6 +381,10 @@ private fun VoiceNotePlayerRow(
         }
     }
 
+    val accent = if (onDark) Color.White else ReperePurple
+    val accentSoft = if (onDark) Color.White.copy(alpha = 0.35f) else ReperePurple.copy(alpha = 0.28f)
+    val labelColor = if (onDark) Color.White else RepereInk
+    val mutedLabel = if (onDark) Color.White.copy(alpha = 0.72f) else RepereMuted
     val progress = (elapsedMs.toFloat() / totalMs.toFloat()).coerceIn(0f, 1f)
     val displaySeconds = if (isPlaying || elapsedMs > 0) {
         (elapsedMs / 1000).coerceIn(0, payload.durationSeconds)
@@ -409,7 +421,7 @@ private fun VoiceNotePlayerRow(
                     }
                 },
             shape = CircleShape,
-            color = bagdeColor,
+            color = if (onDark) RepereCoral else ReperePurple,
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
@@ -440,7 +452,7 @@ private fun VoiceNotePlayerRow(
                             .height(barHeight.dp)
                             .clip(RoundedCornerShape(3.dp))
                             .background(
-                                if (active) bagdeColor else bagdeColor.copy(alpha = 0.28f),
+                                if (active) accent else accentSoft,
                             )
                             .quietClick {
                                 val targetRatio = (index + 1).toFloat() / waveformHeights.size.toFloat()
@@ -466,7 +478,7 @@ private fun VoiceNotePlayerRow(
                     Icon(
                         imageVector = Icons.Default.Mic,
                         contentDescription = null,
-                        tint = if (isPlaying) PnsaPink else bagdeColor,
+                        tint = if (isPlaying) RepereCoral else accent,
                         modifier = Modifier.size(12.dp),
                     )
                     Text(
@@ -475,14 +487,14 @@ private fun VoiceNotePlayerRow(
                         } else {
                             formatVoiceTimer(payload.durationSeconds)
                         },
-                        color = PnsaInk,
+                        color = labelColor,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
                 Text(
                     text = if (isPlaying) "Lecture…" else "Audio",
-                    color = PnsaMuted,
+                    color = mutedLabel,
                     fontSize = 10.sp,
                 )
             }
@@ -567,7 +579,7 @@ fun WhatsAppComposerBar(
                     .clip(RoundedCornerShape(24.dp))
                     .clipToBounds(),
                 shape = RoundedCornerShape(24.dp),
-                color = PnsaChatCanvas,
+                color = RepereLavender,
                 border = BorderStroke(1.dp, PnsaPink.copy(alpha = 0.45f)),
             ) {
                 Row(
@@ -638,7 +650,7 @@ fun WhatsAppComposerBar(
                 modifier = Modifier.size(44.dp),
                 colors = IconButtonDefaults.iconButtonColors(
                     contentColor = Color.White,
-                    containerColor = bagdeColor,
+                    containerColor = RepereCoral,
                 ),
             ) {
                 Icon(
@@ -655,8 +667,8 @@ fun WhatsAppComposerBar(
                     .clip(RoundedCornerShape(24.dp))
                     .clipToBounds(),
                 shape = RoundedCornerShape(24.dp),
-                color = PnsaChatCanvas,
-                border = BorderStroke(1.dp, bagdeColor.copy(alpha = 0.30f)),
+                color = RepereLavender,
+                border = BorderStroke(1.dp, ReperePurple.copy(alpha = 0.22f)),
             ) {
                 Box(
                     modifier = Modifier
@@ -669,8 +681,8 @@ fun WhatsAppComposerBar(
                         value = value,
                         onValueChange = onValueChange,
                         maxLines = 4,
-                        cursorBrush = SolidColor(bagdeColor),
-                        textStyle = TextStyle(color = PnsaInk, fontSize = 15.sp),
+                        cursorBrush = SolidColor(ReperePurple),
+                        textStyle = TextStyle(color = RepereInk, fontSize = 15.sp),
                         modifier = Modifier
                             .fillMaxWidth()
                             .clipToBounds(),
@@ -684,7 +696,7 @@ fun WhatsAppComposerBar(
                                 if (value.isEmpty()) {
                                     Text(
                                         text = placeholder,
-                                        color = PnsaMuted,
+                                        color = RepereMuted,
                                         fontSize = 14.sp,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
@@ -708,7 +720,7 @@ fun WhatsAppComposerBar(
                 modifier = Modifier.size(44.dp),
                 colors = IconButtonDefaults.iconButtonColors(
                     contentColor = Color.White,
-                    containerColor = bagdeColor,
+                    containerColor = RepereCoral,
                 ),
             ) {
                 Icon(
@@ -738,10 +750,10 @@ fun InlineConversationHeader(
         Surface(
             modifier = Modifier.size(36.dp).quietClick(onClick = onBack),
             shape = CircleShape,
-            color = wsColor,
+            color = RepereLavender,
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Default.ArrowBack, contentDescription = "Retour", tint = bagdeColor, modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.ArrowBack, contentDescription = "Retour", tint = ReperePurple, modifier = Modifier.size(18.dp))
             }
         }
         Spacer(Modifier.width(10.dp))
@@ -749,15 +761,15 @@ fun InlineConversationHeader(
             modifier = Modifier
                 .size(40.dp)
                 .clip(RoundedCornerShape(60))
-                .background(bagdeColor),
+                .background(ReperePurple),
             contentAlignment = Alignment.Center,
         ) {
             Text(initials, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
         }
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = PnsaInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(subtitle, color = bagdeColor, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+            Text(title, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = RepereInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(subtitle, color = ReperePurple, fontSize = 12.sp, fontWeight = FontWeight.Medium)
         }
     }
 }
@@ -911,10 +923,9 @@ fun AdviceChatScreen(id: Long, onBack: () -> Unit) {
         if (messages.isNotEmpty()) listState.animateScrollToItem(messages.lastIndex)
     }
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(PnsaChatCanvas)
             .windowInsetsPadding(
                 WindowInsets.ime
                     .union(WindowInsets.navigationBars)
@@ -922,6 +933,8 @@ fun AdviceChatScreen(id: Long, onBack: () -> Unit) {
             )
             .clipToBounds(),
     ) {
+        ChatConversationBackdrop()
+        Column(Modifier.fillMaxSize()) {
         Surface(
             color = Color.White,
             shadowElevation = 2.dp,
@@ -995,7 +1008,7 @@ fun AdviceChatScreen(id: Long, onBack: () -> Unit) {
                                 id = (messages.size + 100).toLong(),
                                 msg = trimmed,
                                 userId = user?.id ?: 1L,
-                                createdAt = "12:13",
+                                createdAt = currentTimeLabel(),
                                 status = true,
                             )
                             fallbackMessages.add(newMsg)
@@ -1019,7 +1032,7 @@ fun AdviceChatScreen(id: Long, onBack: () -> Unit) {
                                 id = (messages.size + 100).toLong(),
                                 msg = encodedVoice,
                                 userId = user?.id ?: 1L,
-                                createdAt = "12:13",
+                                createdAt = currentTimeLabel(),
                                 status = true,
                             )
                             fallbackMessages.add(newMsg)
@@ -1031,11 +1044,12 @@ fun AdviceChatScreen(id: Long, onBack: () -> Unit) {
                 }
             },
         )
+        }
     }
 }
 
 private fun formatShortTime(raw: String?): String {
-    if (raw.isNullOrBlank()) return "12:13"
+    if (raw.isNullOrBlank()) return currentTimeLabel()
     if (raw.length <= 6 && raw.contains(":")) return raw
-    return formatIsoDate(raw).ifBlank { "12:13" }
+    return formatIsoDate(raw).ifBlank { currentTimeLabel() }
 }

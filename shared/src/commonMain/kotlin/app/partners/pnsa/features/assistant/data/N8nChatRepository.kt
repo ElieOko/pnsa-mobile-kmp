@@ -2,6 +2,7 @@ package app.partners.pnsa.features.assistant.data
 
 import app.partners.pnsa.core.data.KeyValueStore
 import app.partners.pnsa.core.network.AppJson
+import app.partners.pnsa.core.util.currentTimeLabel
 import app.partners.pnsa.core.util.randomUuid
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
@@ -82,12 +83,11 @@ class N8nChatRepository(
 
     private fun newMessage(fromUser: Boolean, text: String): AssistantMessage {
         val id = nextId++
-        val minute = (id % 60).toInt().toString().padStart(2, '0')
         return AssistantMessage(
             id = id,
             text = text,
             fromUser = fromUser,
-            timeLabel = "14:$minute",
+            timeLabel = currentTimeLabel(),
         )
     }
 

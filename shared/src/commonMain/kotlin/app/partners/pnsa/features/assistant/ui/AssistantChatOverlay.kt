@@ -5,7 +5,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -56,12 +55,12 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import app.partners.pnsa.core.di.LocalAppGraph
 import app.partners.pnsa.core.network.ApiException
+import app.partners.pnsa.core.ui.components.ChatConversationBackdrop
 import app.partners.pnsa.core.ui.components.StatusBanner
 import app.partners.pnsa.core.ui.components.quietClick
-import app.partners.pnsa.core.ui.theme.PnsaChatCanvas
-import app.partners.pnsa.core.ui.theme.PnsaMuted
-import app.partners.pnsa.core.ui.theme.bagdeColor
-import app.partners.pnsa.core.ui.theme.wsColor
+import app.partners.pnsa.core.ui.theme.RepereLavender
+import app.partners.pnsa.core.ui.theme.RepereMuted
+import app.partners.pnsa.core.ui.theme.ReperePurple
 import app.partners.pnsa.features.assistant.data.N8nChatRepository
 import app.partners.pnsa.features.forum.ui.ChatMessageBubble
 import app.partners.pnsa.features.forum.ui.InlineConversationHeader
@@ -77,7 +76,7 @@ fun AssistantChatFab(
         onClick = onClick,
         modifier = modifier.size(56.dp),
         shape = CircleShape,
-        containerColor = bagdeColor,
+        containerColor = ReperePurple,
         contentColor = Color.White,
         elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 6.dp),
     ) {
@@ -143,10 +142,9 @@ private fun AssistantChatPanel(onClose: () -> Unit) {
         }
     }
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(PnsaChatCanvas)
             .windowInsetsPadding(WindowInsets.statusBars)
             .windowInsetsPadding(
                 WindowInsets.ime
@@ -155,6 +153,8 @@ private fun AssistantChatPanel(onClose: () -> Unit) {
             )
             .clipToBounds(),
     ) {
+        ChatConversationBackdrop()
+        Column(Modifier.fillMaxSize()) {
         Surface(
             color = Color.White,
             shadowElevation = 2.dp,
@@ -185,13 +185,13 @@ private fun AssistantChatPanel(onClose: () -> Unit) {
                             error = null
                         },
                     shape = CircleShape,
-                    color = wsColor,
+                    color = RepereLavender,
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
                             contentDescription = "Nouvelle conversation",
-                            tint = bagdeColor,
+                            tint = ReperePurple,
                             modifier = Modifier.size(18.dp),
                         )
                     }
@@ -229,12 +229,12 @@ private fun AssistantChatPanel(onClose: () -> Unit) {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(16.dp),
                                 strokeWidth = 2.dp,
-                                color = bagdeColor,
+                                color = ReperePurple,
                             )
                             Spacer(Modifier.width(8.dp))
                             Text(
                                 text = "${N8nChatRepository.BOT_NAME} écrit…",
-                                color = PnsaMuted,
+                                color = RepereMuted,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Medium,
                             )
@@ -258,5 +258,6 @@ private fun AssistantChatPanel(onClose: () -> Unit) {
             sending = sending,
             onSend = { sendCurrent() },
         )
+        }
     }
 }
