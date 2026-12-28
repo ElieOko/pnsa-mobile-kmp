@@ -39,7 +39,6 @@ import app.partners.pnsa.core.ui.theme.RepereInk
 import app.partners.pnsa.core.ui.theme.RepereLavender
 import app.partners.pnsa.core.ui.theme.RepereMuted
 import app.partners.pnsa.core.ui.theme.ReperePurple
-import app.partners.pnsa.core.ui.theme.RepereTeal
 import app.partners.pnsa.features.home.data.RepereFiltres
 import app.partners.pnsa.features.home.data.espaceJeunes
 import app.partners.pnsa.features.structure.domain.models.HealthStructure

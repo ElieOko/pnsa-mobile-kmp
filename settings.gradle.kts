@@ -1,4 +1,4 @@
-rootProject.name = "Pnsa"
+rootProject.name = "pnsa"
 
 pluginManagement {
     repositories {

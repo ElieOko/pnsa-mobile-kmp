@@ -61,7 +61,6 @@ import app.partners.pnsa.core.ui.theme.RepereLavender
 import app.partners.pnsa.core.ui.theme.RepereMuted
 import app.partners.pnsa.core.ui.theme.ReperePurple
 import app.partners.pnsa.core.ui.theme.bagdeColor
-import app.partners.pnsa.core.ui.theme.wsColor
 
 data class ParentTabItem(
     val id: Int,

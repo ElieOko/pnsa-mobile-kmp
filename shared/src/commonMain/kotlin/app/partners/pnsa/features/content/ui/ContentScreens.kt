@@ -42,7 +42,6 @@ import app.partners.pnsa.core.ui.navigation.AppDestination
 import app.partners.pnsa.core.ui.navigation.AppNavigator
 import app.partners.pnsa.core.ui.theme.PnsaInk
 import app.partners.pnsa.core.ui.theme.PnsaMuted
-import app.partners.pnsa.core.ui.theme.bagdeColor
 import app.partners.pnsa.core.util.excerpt
 import app.partners.pnsa.core.util.formatIsoDate
 import app.partners.pnsa.features.content.domain.models.Contenu

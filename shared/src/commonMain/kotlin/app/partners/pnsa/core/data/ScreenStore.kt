@@ -8,7 +8,6 @@ import app.partners.pnsa.features.quiz.domain.models.Quiz
 import app.partners.pnsa.features.quiz.domain.models.QuizAttempt
 import app.partners.pnsa.features.structure.domain.models.HealthStructure
 import app.partners.pnsa.features.user.domain.models.ProfileBundle
-import kotlinx.serialization.encodeToString
 
 class ScreenStore(
     private val store: KeyValueStore? = null,

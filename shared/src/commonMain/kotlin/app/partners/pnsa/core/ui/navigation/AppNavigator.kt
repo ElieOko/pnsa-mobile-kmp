@@ -7,7 +7,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import app.partners.pnsa.core.data.UiPreferences
 import app.partners.pnsa.core.network.AppJson
-import kotlinx.serialization.encodeToString
 
 enum class MainTab(val label: String) {
     Home("Accueil"),

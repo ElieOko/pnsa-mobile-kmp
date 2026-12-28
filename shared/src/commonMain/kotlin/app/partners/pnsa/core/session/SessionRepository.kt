@@ -6,7 +6,6 @@ import app.partners.pnsa.features.user.domain.models.User
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.serialization.encodeToString
 
 class SessionRepository(
     private val store: KeyValueStore,
