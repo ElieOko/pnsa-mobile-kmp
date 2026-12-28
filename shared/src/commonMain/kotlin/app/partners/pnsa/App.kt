@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,6 +45,8 @@ import app.partners.pnsa.core.ui.theme.LocalEmbeddedChrome
 import app.partners.pnsa.core.ui.theme.LocalTabActive
 import app.partners.pnsa.core.ui.theme.PnsaInk
 import app.partners.pnsa.core.ui.theme.PnsaTheme
+import app.partners.pnsa.features.assistant.ui.AssistantChatFab
+import app.partners.pnsa.features.assistant.ui.AssistantChatOverlay
 import app.partners.pnsa.features.auth.ui.LegalScreen
 import app.partners.pnsa.features.home.ui.AboutScreen
 import app.partners.pnsa.features.home.ui.FavoritesScreen
@@ -91,6 +94,7 @@ private fun PnsaRoot() {
     }
     val visited = remember { mutableStateListOf(navigator.tab) }
     var exitPending by remember { mutableStateOf(false) }
+    var assistantOpen by rememberSaveable { mutableStateOf(false) }
     rememberLocationGranted()
 
     LaunchedEffect(Unit) {
@@ -127,6 +131,11 @@ private fun PnsaRoot() {
     }
 
     fun handleBackPress() {
+        if (assistantOpen) {
+            assistantOpen = false
+            exitPending = false
+            return
+        }
         val navigated = navigator.navigateBack()
         if (navigated) {
             exitPending = false
@@ -155,58 +164,69 @@ private fun PnsaRoot() {
     }
 
     CompositionLocalProvider(LocalEmbeddedChrome provides true) {
-        PnsaScaffold(
-            containerColor = Color.White,
-            bottomBar = {
-                if (!isChatConversation) {
-                    TikTokBottomBar(
-                        selected = navigator.tab,
-                        onSelect = { navigator.openTab(it) },
-                    )
-                }
-            },
-        ) { padding ->
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .consumeWindowInsets(padding)
-                    .windowInsetsPadding(WindowInsets.statusBars)
-                    .clipToBounds(),
-            ) {
-                MainTab.entries.forEach { tab ->
-                    if (tab in visited) {
-                        KeepAlivePane(visible = navigator.tab == tab) {
-                            CompositionLocalProvider(LocalTabActive provides (navigator.tab == tab)) {
-                                SignedInFlow(navigator, tab, onBack = { handleBackPress() })
+        Box(Modifier.fillMaxSize()) {
+            PnsaScaffold(
+                containerColor = Color.White,
+                bottomBar = {
+                    if (!isChatConversation && !assistantOpen) {
+                        TikTokBottomBar(
+                            selected = navigator.tab,
+                            onSelect = { navigator.openTab(it) },
+                        )
+                    }
+                },
+                floatingActionButton = {
+                    if (!isChatConversation && !assistantOpen) {
+                        AssistantChatFab(onClick = { assistantOpen = true })
+                    }
+                },
+            ) { padding ->
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .padding(padding)
+                        .consumeWindowInsets(padding)
+                        .windowInsetsPadding(WindowInsets.statusBars)
+                        .clipToBounds(),
+                ) {
+                    MainTab.entries.forEach { tab ->
+                        if (tab in visited) {
+                            KeepAlivePane(visible = navigator.tab == tab) {
+                                CompositionLocalProvider(LocalTabActive provides (navigator.tab == tab)) {
+                                    SignedInFlow(navigator, tab, onBack = { handleBackPress() })
+                                }
                             }
                         }
                     }
-                }
 
-                AnimatedVisibility(
-                    visible = exitPending,
-                    enter = fadeIn(),
-                    exit = fadeOut(),
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .padding(bottom = 24.dp),
-                ) {
-                    Surface(
-                        shape = RoundedCornerShape(24.dp),
-                        color = PnsaInk.copy(alpha = 0.90f),
-                        shadowElevation = 4.dp,
+                    AnimatedVisibility(
+                        visible = exitPending,
+                        enter = fadeIn(),
+                        exit = fadeOut(),
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(bottom = 24.dp),
                     ) {
-                        Text(
-                            text = "Appuie encore une fois sur retour pour quitter l’application",
-                            color = Color.White,
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Medium,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
-                        )
+                        Surface(
+                            shape = RoundedCornerShape(24.dp),
+                            color = PnsaInk.copy(alpha = 0.90f),
+                            shadowElevation = 4.dp,
+                        ) {
+                            Text(
+                                text = "Appuie encore une fois sur retour pour quitter l’application",
+                                color = Color.White,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                            )
+                        }
                     }
                 }
             }
+            AssistantChatOverlay(
+                visible = assistantOpen,
+                onClose = { assistantOpen = false },
+            )
         }
     }
 }

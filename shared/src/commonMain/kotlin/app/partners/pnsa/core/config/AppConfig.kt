@@ -12,6 +12,12 @@ object AppConfig {
     const val termsVersion: String = "1.0"
     const val googleMapsApiKey: String = "AIzaSyBtJ_UIIACwrn6lDgoHYsoDaeBIsr-HKTE"
 
+    /** Webhook Chat Trigger n8n (assistant Elenge). */
+    const val n8nChatWebhookUrl: String =
+        "https://n8n.srv911679.hstgr.cloud/webhook/8d03c685-8f6f-4359-8ff9-26dd0e6ffd62/chat"
+    const val n8nChatInstanceId: String =
+        "da6179f3c589a747d7a4fb676252f2e0c441806b92f206abc726d566b7151e27"
+
     /** Nom affiché de l’application. */
     const val appDisplayName: String = "Repère Jeunes"
 
